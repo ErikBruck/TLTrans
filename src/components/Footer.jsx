@@ -1,20 +1,31 @@
 import React from "react";
+import { FaFacebookF, FaInstagram } from "react-icons/fa";
 
 const Footer = () => {
   return (
-    <footer className= "text-white py-5">
-      <div className="container mx-auto px-10 text-center">
-        <p className="text-sm">
-          © {new Date().getFullYear()} TL-TRANS OÜ. All Rights Reserved.
-        </p>
-        <div className="mt-4 space-x-4">
-          <a href="/privacy-policy" className="hover:underline hover:text-red-500 transition duration-300">
-            Privaatsusavaldus
-          </a>
-          <a href="/terms" className="hover:underline hover:text-red-500 transition duration-300">
-            Kasutustingimused
-          </a>
-        </div>
+    <footer className="text-center pb-5">
+      <p className="text-white/90 text-xs font-light tracking-widest uppercase">
+        © {new Date().getFullYear()} TL-Trans OÜ
+      </p>
+
+      <div className="mt-4 flex justify-center space-x-4">
+        <a
+          href="https://www.facebook.com/profile.php?id=100057526844820"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-white hover:text-blue-600 transform transition-transform duration-200 hover:scale-110"
+        >
+          <FaFacebookF size={18} />
+        </a>
+
+        <a
+          href="https://instagram.com/yourpage"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-white hover:text-pink-500 transform transition-transform duration-200 hover:scale-110"
+        >
+          <FaInstagram size={18} />
+        </a>
       </div>
     </footer>
   );
