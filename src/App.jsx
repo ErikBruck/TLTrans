@@ -1,25 +1,28 @@
-import React from 'react';
-import Layout from './components/Layout';
-import Navbar from './components/Navbar';
+import React from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Layout from "./components/Layout";
+
+import Home from "./pages/Home";
+import Kontakt from "./pages/Kontakt";
+import Teenused from "./pages/Teenused";
+import Hinnaparing from "./pages/Hinnapäring";
+import Galerii from "./pages/Galerii";
+import Firmast from "./pages/Firmast";
 
 const App = () => {
   return (
-    <div className="relative w-full min-h-screen overflow-hidden">
-      <video
-        className="absolute top-0 left-0 w-full h-full object-cover"
-        src="/background.mp4"
-        autoPlay
-        muted
-        loop
-        playsInline
-      />
-      <div className="relative z-10">
-        <Layout>
-          <div className="max-w-7xl mx-auto pt-20 px-6">
-          </div>
-        </Layout>
-      </div>
-    </div>
+    <Router>
+      <Layout>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/kontakt" element={<Kontakt />} />
+          <Route path="/teenused" element={<Teenused />} />
+          <Route path="/hinnaparing" element={<Hinnaparing />} />
+          <Route path="/galerii" element={<Galerii />} />
+          <Route path="/firmast" element={<Firmast />} />
+        </Routes>
+      </Layout>
+    </Router>
   );
 };
 
