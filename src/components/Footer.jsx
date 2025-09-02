@@ -3,7 +3,7 @@ import { FaFacebookF, FaInstagram } from "react-icons/fa";
 
 const Footer = () => {
   return (
-    <footer className="text-center pb-5">
+    <footer className="bg-black text-center py-6">
       <p className="text-white/90 text-xs font-light tracking-widest uppercase">
         © {new Date().getFullYear()} TL-Trans OÜ
       </p>
@@ -13,18 +13,18 @@ const Footer = () => {
           href="https://www.facebook.com/profile.php?id=100057526844820"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-white hover:text-blue-600 transform transition-transform duration-200 hover:scale-110"
+          className="text-white hover:text-blue-600 transform transition-transform duration-200 hover:scale-150"
         >
-          <FaFacebookF size={18} />
+          <FaFacebookF size={20} />
         </a>
 
         <a
-          href="https://instagram.com/yourpage"
+          href="https://www.instagram.com/tltrans_/"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-white hover:text-pink-500 transform transition-transform duration-200 hover:scale-110"
+          className="text-white hover:text-pink-500 transform transition-transform duration-200 hover:scale-150"
         >
-          <FaInstagram size={18} />
+          <FaInstagram size={20} />
         </a>
       </div>
     </footer>
