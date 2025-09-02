@@ -7,7 +7,7 @@ import Kontakt from "./pages/Kontakt";
 import Teenused from "./pages/Teenused";
 import Hinnaparing from "./pages/Hinnapäring";
 import Galerii from "./pages/Galerii";
-import Firmast from "./pages/Firmast";
+import Meist from "./pages/Meist";
 
 const App = () => {
   return (
@@ -19,7 +19,7 @@ const App = () => {
           <Route path="/teenused" element={<Teenused />} />
           <Route path="/hinnaparing" element={<Hinnaparing />} />
           <Route path="/galerii" element={<Galerii />} />
-          <Route path="/firmast" element={<Firmast />} />
+          <Route path="/meist" element={<Meist />} />
         </Routes>
       </Layout>
     </Router>

@@ -1,11 +1,11 @@
 import eestilipp from "../assets/profile-pictures/eestilipp.png"
 
 export const navItems = [
-  { label: "Firmast", href: "/firmast" },
   { label: "Teenused", href: "/teenused" },
-  { label: "Hinnapäring", href: "/hinnapäring" },
-  { label: "Galerii", href: "/galerii" },
+  { label: "Hinnapäring", href: "/hinnaparing" },
   { label: "Kontakt", href: "/kontakt" },
+  { label: "Meist", href: "/meist" },
+  { label: "Galerii", href: "/galerii" },
   { label: (
     <img src={eestilipp}
     alt="Eesti lipp"
