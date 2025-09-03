@@ -1,19 +1,63 @@
-import { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { Menu, X } from "lucide-react";
-import React from "react";
 import { Link } from "react-router-dom";
 import logo from "../assets/logo.jpeg";
-import { navItems } from "../constants";
+import { navItems as originalNavItems } from "../constants";
+
+import eestilipp from "../assets/profile-pictures/eestilipp.png";
+import britilipp from "../assets/profile-pictures/britilipp.png";
+import soomelipp from "../assets/profile-pictures/soomelipp.png";
+import venelipp from "../assets/profile-pictures/venelipp.jpeg";
+
+const languagesData = [
+  { code: "et", img: eestilipp, alt: "Eesti" },
+  { code: "en", img: britilipp, alt: "English" },
+  { code: "fi", img: soomelipp, alt: "Finnish" },
+  { code: "ru", img: venelipp, alt: "Russian" },
+];
 
 const Navbar = () => {
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const [language, setLanguage] = useState("et");
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+
+  const dropdownRef = useRef();
+  const drawerRef = useRef();
 
   const toggleNavbar = () => setMobileDrawerOpen(!mobileDrawerOpen);
+
+  const changeLanguage = (lang) => {
+    setLanguage(lang);
+    setDropdownOpen(false);
+  };
+
+  // Close dropdown if clicked outside anywhere
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target)
+      ) {
+        setDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  // Close mobile drawer if background overlay clicked
+  const handleDrawerClick = (e) => {
+    if (drawerRef.current && e.target === drawerRef.current) {
+      setMobileDrawerOpen(false);
+    }
+  };
+
+  const navItems = originalNavItems;
 
   return (
     <nav className="sticky top-0 z-50 py-5 bg-black shadow-md">
       <div className="container px-0 mx-auto flex justify-between items-center text-base">
-        
+        {/* Logo */}
         <Link
           to="/"
           className="flex items-center flex-shrink-0 transform transition-transform duration-300 hover:scale-105 active:scale-95 hover:drop-shadow-lg"
@@ -21,54 +65,111 @@ const Navbar = () => {
           <img className="h-16 w-auto mr-8" src={logo} alt="logo" />
         </Link>
 
-        
-        <ul className="hidden lg:flex ml-14 space-x-12">
-          {navItems.map((item, index) =>
-            typeof item.label === "string" ? (
-              <li key={index}>
-                <Link
-                  to={item.href}
-                  className="inline-block text-white text-lg font-light italic transform transition duration-200 hover:scale-105 active:scale-95 hover:text-red-700"
-                >
-                  {item.label}
-                </Link>
-              </li>
+        {/* Desktop nav */}
+        <ul className="hidden lg:flex ml-14 space-x-8 items-center">
+          {navItems.map((item, index) => (
+            <li key={index}>
+              <Link
+                to={item.href}
+                className="inline-block text-white text-lg font-light italic transform transition duration-200 hover:scale-105 active:scale-95 hover:text-red-700"
+              >
+                {item.label}
+              </Link>
+            </li>
+          ))}
+
+          {/* Language dropdown */}
+          <li className="relative flex items-center w-7" ref={dropdownRef}>
+            {!dropdownOpen ? (
+              <button
+                onClick={() => setDropdownOpen(true)}
+                className="flex items-center focus:outline-none w-full"
+              >
+                <div className="w-7 h-5 overflow-hidden transform transition-transform duration-200 hover:scale-110">
+                  <img
+                    src={languagesData.find((l) => l.code === language).img}
+                    alt={languagesData.find((l) => l.code === language).alt}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </button>
             ) : (
-              <li key={index}>{item.label}</li>
-            )
-          )}
+              <ul className="absolute left-1/2 -translate-x-1/2 mt-2 flex flex-col items-center py-1 z-50 origin-top animate-slideDown"
+                  style={{ width: "28px" }}
+              >
+                {languagesData.map((l) => (
+                  <li
+                    key={l.code}
+                    className="w-7 h-5 overflow-hidden cursor-pointer mb-1 transform transition-transform duration-200 hover:scale-110 last:mb-0"
+                    onClick={() => changeLanguage(l.code)}
+                  >
+                    <img src={l.img} alt={l.alt} className="w-full h-full object-cover" />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
         </ul>
 
-       
+        {/* Mobile hamburger */}
         <div className="lg:hidden flex items-center">
           <button onClick={toggleNavbar} className="text-white">
             {mobileDrawerOpen ? <X size={28} /> : <Menu size={28} />}
           </button>
         </div>
 
-        
+        {/* Mobile drawer */}
         {mobileDrawerOpen && (
-          <div className="fixed inset-0 z-40 bg-black flex flex-col items-center justify-center lg:hidden">
+          <div
+            ref={drawerRef}
+            onClick={handleDrawerClick}
+            className="fixed inset-0 z-40 bg-black/80 flex flex-col items-center justify-center lg:hidden"
+          >
             <ul className="space-y-6 text-center">
-              {navItems.map((item, index) =>
-                typeof item.label === "string" ? (
-                  <li key={index}>
-                    <Link
-                      to={item.href}
-                      className="inline-block text-white text-2xl font-light italic transform transition duration-200 hover:scale-105 active:scale-95 hover:text-red-700"
-                      onClick={() => setMobileDrawerOpen(false)}
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ) : (
-                  <li key={index}>{item.label}</li>
-                )
-              )}
+              {navItems.map((item, index) => (
+                <li key={index}>
+                  <Link
+                    to={item.href}
+                    className="inline-block text-white text-2xl font-light italic transform transition duration-200 hover:scale-105 active:scale-95 hover:text-red-700"
+                    onClick={() => setMobileDrawerOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+
+              {/* Mobile flags */}
+              <li className="flex space-x-2 justify-center mt-4">
+                {languagesData.map((l) => (
+                  <div
+                    key={l.code}
+                    className={`w-7 h-5 overflow-hidden cursor-pointer transform transition-transform duration-200 hover:scale-110 ${
+                      language === l.code ? "ring-2 ring-red-500" : ""
+                    }`}
+                    onClick={() => changeLanguage(l.code)}
+                  >
+                    <img src={l.img} alt={l.alt} className="w-full h-full object-cover" />
+                  </div>
+                ))}
+              </li>
             </ul>
           </div>
         )}
       </div>
+
+      {/* Slide-down animation */}
+      <style>
+        {`
+          @keyframes slideDown {
+            0% { transform: scaleY(0); opacity: 0; }
+            100% { transform: scaleY(1); opacity: 1; }
+          }
+          .animate-slideDown {
+            animation: slideDown 0.25s ease-out forwards;
+            transform-origin: top;
+          }
+        `}
+      </style>
     </nav>
   );
 };

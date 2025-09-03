@@ -8,25 +8,23 @@ const Meist = () => {
       <div className="relative z-10 flex flex-col items-center justify-center px-6 py-12 h-full pt-24">
         {/* Header Section */}
         <div className="text-center animate-slideIn max-w-4xl">
-          <h1 className="text-5xl lg:text-6xl font-thick mb-8 tracking-tight text-gray-900">
+          <h1 className="text-5xl lg:text-6xl font-bold mb-8 tracking-tight text-gray-900">
             Meist
           </h1>
           
           <div className="text-lg lg:text-xl text-gray-700 leading-relaxed space-y-6">
             <p>
               TL-Trans on usaldusväärne transpordiettevõte enam kui <span className="text-red-500 font-medium">10-aastase kogemusega. </span>
-              Pakume kvaliteetseid ja professionaalseid 
-              transporditeenuseid nii Eestis kui ka rahvusvaheliselt, keskendudes Eesti-Soome-Eesti liinile.
+              Pakume kvaliteetset ja professionaalset
+              transporditeenust nii Eestis kui ka rahvusvaheliselt.
             </p>
             
             <p>
-              Oleme spetsialiseerunud kaubaveo lahendustele, pakkudes paindlikku teenust 
-              alates kohalikest vedudest kuni rahvusvaheliste marsruutideni.
-              Meie kogemus ja professionaalne meeskond tagavad, et <span className="text-blue-500 font-medium">teie kaup jõuab sihtkohta turvaliselt ja õigeaegselt.</span>
+              Meie kogemus ja professionaalne meeskond tagavad, et teie <span className="text-red-500 font-medium"> kaup jõuab sihtkohta turvaliselt ja õigeaegselt.</span>
             </p>
 
              <p>
-               Tent-, platvorm- ja erivedu <span className="text-green-500 font-medium">vastavalt teie vajadusele.</span>
+               Tent-, platvorm- ja erivedu <span className="text-red-500 font-medium">vastavalt teie vajadusele.</span>
             </p>
           </div>
         </div>
@@ -44,7 +42,7 @@ const Meist = () => {
           
           {/* Optional caption */}
           <p className="text-center text-sm text-gray-600 mt-4 italic">
-            Meie kaasaegsed veokid tagavad usaldusväärse ja professionaalse teenuse
+            Kaasaegsed veokid tagavad usaldusväärse ja professionaalse teenuse
           </p>
         </div>
       </div>
