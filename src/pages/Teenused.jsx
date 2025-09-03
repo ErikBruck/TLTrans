@@ -1,5 +1,5 @@
 import React from "react";
-import { Truck, Package, Warehouse, ArrowDown } from "lucide-react";
+import { Truck, Package, Warehouse, Layers, ArrowDown } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 const Teenused = () => {
@@ -30,6 +30,11 @@ const Teenused = () => {
     <div className="min-h-screen bg-gray-50 text-gray-900 flex flex-col items-center px-4 sm:px-6 py-12">
       {/* Header */}
       <div className="text-center mb-12 animate-slideIn">
+        {/* Layers Icon Accent */}
+        <div className="flex justify-center mb-4">
+          <Layers className="w-12 h-12 text-red-600" />
+        </div>
+
         <h1 className="text-5xl lg:text-6xl font-bold mb-4 tracking-tight text-gray-900 relative inline-block">
           Teenused
           <span className="block w-16 h-1 bg-red-600 mx-auto mt-3"></span>
@@ -39,7 +44,7 @@ const Teenused = () => {
         </p>
       </div>
 
-      {/* Services (non-interactive cards) */}
+      {/* Services (cards) */}
       <div className="grid gap-8 w-full max-w-7xl md:grid-cols-2 lg:grid-cols-3">
         {services.map((service, index) => (
           <div

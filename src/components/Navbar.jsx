@@ -4,10 +4,11 @@ import { Link, useLocation } from "react-router-dom";
 import logo from "../assets/logo.jpeg";
 import { navItems as originalNavItems } from "../constants";
 
-import eestilipp from "../assets/profile-pictures/eestilipp.png";
-import britilipp from "../assets/profile-pictures/britilipp.png";
-import soomelipp from "../assets/profile-pictures/soomelipp.png";
-import venelipp from "../assets/profile-pictures/venelipp.jpeg";
+// Flags from src/assets
+import eestilipp from "../assets/eestilipp.png";
+import britilipp from "../assets/britilipp.png";
+import soomelipp from "../assets/soomelipp.png";
+import venelipp from "../assets/venelipp.jpeg";
 
 const languagesData = [
   { code: "et", img: eestilipp, alt: "Eesti" },
