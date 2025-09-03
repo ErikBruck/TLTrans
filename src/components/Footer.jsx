@@ -17,7 +17,7 @@ const Footer = ({ className }) => {
 
         <a
           href="mailto:info@tltrans.ee"
-          className="flex items-center gap-2 hover:text-green-400 transform transition-transform duration-200 hover:scale-110"
+          className="flex items-center gap-2 hover:text-blue-400 transform transition-transform duration-200 hover:scale-110"
         >
           <FaEnvelope />
           <span className="truncate">info@tltrans.ee</span>

@@ -13,7 +13,12 @@ const Hinnaparing = () => {
   const fields = [
     { placeholder: "Nimi", type: "text", name: "from_name" },
     { placeholder: "E-post", type: "email", name: "from_email" },
-    { placeholder: "Kirjeldage oma vedu", type: "textarea", rows: 10, name: "message" },
+    {
+      placeholder: "Kirjeldage oma vedu",
+      type: "textarea",
+      rows: 10,
+      name: "message",
+    },
   ];
 
   const handleChange = (e) => {
@@ -26,10 +31,10 @@ const Hinnaparing = () => {
 
     emailjs
       .send(
-        "service_6vcgq1s",   // Your Service ID
-        "template_7s3639n",  // Your Template ID
-        formData,            // Form data
-        "K5SlsN_bJSzTDEvJ2"  // Your Public Key
+        "service_6vcgq1s", // Your Service ID
+        "template_7s3639n", // Your Template ID
+        formData, // Form data
+        "K5SlsN_bJSzTDEvJ2" // Your Public Key
       )
       .then(
         () => {
@@ -55,17 +60,18 @@ const Hinnaparing = () => {
   return (
     <div className="min-h-screen bg-white text-gray-900 flex flex-col items-center px-6 py-12">
       {/* Header */}
-      <div className="text-center mb-10 animate-slideIn">
-        <h1 className="text-5xl lg:text-6xl font-bold mb-4 tracking-tight text-gray-900">
+      <div className="text-center mb-8 animate-slideIn">
+        <h1 className="text-5xl lg:text-6xl font-bold mb-6 tracking-tight text-gray-900 relative inline-block">
           Hinnapäring
+          <span className="block w-16 h-1 bg-red-600 mx-auto mt-6"></span>
         </h1>
-        <p className="text-lg lg:text-xl text-red-600 max-w-4xl mx-auto leading-relaxed">
+        <p className="text-base sm:text-lg lg:text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
           Küsi pakkumist!
         </p>
       </div>
 
-      {/* Form */}
-      <div className="w-full max-w-2xl bg-gray-100 border border-gray-200 p-6 animate-slideIn">
+      {/* Form with red top border + black outline */}
+      <div className="w-full max-w-2xl bg-gray-50 border-t-4 border-red-600 border-4 border-red p-6 sm:p-8 animate-slideIn shadow-sm">
         <form className="space-y-6" onSubmit={handleSubmit}>
           {fields.map((field, index) =>
             field.type === "textarea" ? (
@@ -76,7 +82,7 @@ const Hinnaparing = () => {
                 rows={field.rows}
                 value={formData[field.name]}
                 onChange={handleChange}
-                className="w-full p-3 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-gray-400 border border-gray-300"
+                className="w-full p-3 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-500 border border-gray-300"
               />
             ) : (
               <input
@@ -86,14 +92,14 @@ const Hinnaparing = () => {
                 placeholder={field.placeholder}
                 value={formData[field.name]}
                 onChange={handleChange}
-                className="w-full p-3 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-gray-400 border border-gray-300"
+                className="w-full p-3 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-500 border border-gray-300"
               />
             )
           )}
           <button
             type="submit"
             disabled={status === "sending"}
-            className={`w-full py-3 text-white font-semibold transition-all duration-300 transform hover:scale-105 ${
+            className={`w-full py-3 text-white font-semibold transition-all duration-300 ${
               status === "sending"
                 ? "bg-gray-400 cursor-not-allowed"
                 : "bg-red-600 hover:bg-red-500"
@@ -127,6 +133,7 @@ const Hinnaparing = () => {
             animation: slideIn 0.7s ease-out forwards;
             will-change: transform, opacity;
           }
+
           @keyframes fadeIn {
             0% { opacity: 0; }
             100% { opacity: 1; }
