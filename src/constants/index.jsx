@@ -1,5 +1,6 @@
 // src/constants/index.jsx
 export const navItems = [
+  { label: "Esileht", href: "/" },
   { label: "Teenused", href: "/teenused" },
   { label: "Hinnapäring", href: "/hinnaparing" },
   { label: "Kontakt", href: "/kontakt" },
