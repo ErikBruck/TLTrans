@@ -1,4 +1,6 @@
 import React from "react";
+import { Info } from "lucide-react"; // Import Info icon
+import truckImg from "../assets/galerii/rekkapilt1.jpg"; // Import the image
 
 const Meist = () => {
   return (
@@ -7,32 +9,31 @@ const Meist = () => {
       <div className="bg-white p-8 w-full max-w-6xl">
         {/* Header Section */}
         <div className="text-center mb-10 animate-slideIn max-w-4xl mx-auto">
+          {/* Icon Accent */}
+          <div className="flex justify-center mb-4">
+            <Info className="w-12 h-12 text-red-600" />
+          </div>
+
           <h1 className="text-5xl lg:text-6xl font-bold mb-3 tracking-tight relative inline-block">
             Meist
             <span className="block w-16 h-1 bg-red-600 mx-auto mt-3"></span>
           </h1>
+
           <div className="text-lg lg:text-xl text-gray-700 leading-relaxed space-y-6 mt-6">
             <p>
               TL-Trans on usaldusväärne transpordiettevõte enam kui{" "}
-              <span className="text-red-500 font-medium">
-                10-aastase kogemusega.
-              </span>{" "}
-              Pakume kvaliteetset ja professionaalset transporditeenust nii
-              Eestis kui ka rahvusvaheliselt.
+              <span className="text-red-500 font-medium">10-aastase kogemusega.</span>{" "}
+              Pakume kvaliteetset ja professionaalset transporditeenust nii Eestis kui ka rahvusvaheliselt.
             </p>
 
             <p>
               Meie kogemus ja professionaalne meeskond tagavad, et teie{" "}
-              <span className="text-red-500 font-medium">
-                kaup jõuab sihtkohta turvaliselt ja õigeaegselt.
-              </span>
+              <span className="text-red-500 font-medium">kaup jõuab sihtkohta turvaliselt ja õigeaegselt.</span>
             </p>
 
             <p>
               Tent-, platvorm- ja erivedu{" "}
-              <span className="text-red-500 font-medium">
-                vastavalt teie vajadusele.
-              </span>
+              <span className="text-red-500 font-medium">vastavalt teie vajadusele.</span>
             </p>
           </div>
         </div>
@@ -41,7 +42,7 @@ const Meist = () => {
         <div className="animate-fadeIn max-w-4xl mx-auto w-full">
           <div className="relative overflow-hidden rounded-lg">
             <img
-              src="/rekkapilt1.jpg"
+              src={truckImg}
               alt="TL-Trans transport trucks"
               className="w-full h-64 lg:h-96 object-cover"
             />
@@ -50,7 +51,7 @@ const Meist = () => {
 
           {/* Caption */}
           <p className="text-center text-sm text-gray-600 mt-4 italic">
-            Kaasaegsed veokid tagavad usaldusväärse ja professionaalse teenuse
+            Kaasaegsed veokid tagavad kiire ja usaldusväärse teenuse.
           </p>
         </div>
       </div>
