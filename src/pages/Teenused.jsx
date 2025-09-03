@@ -7,66 +7,71 @@ const Teenused = () => {
 
   const services = [
     {
-      icon: <Truck className="text-red-500 w-8 h-8" />,
+      icon: <Truck className="text-red-600 w-10 h-10" />,
       title: "Eestisisesed veod",
-      description: "Paindlikud ja turvalised kohaliku kaubaveo lahendused kogu Eestis.",
-      gradient: "from-red-100/50 to-red-200/20",
+      description:
+        "Paindlikud ja turvalised kaubaveo lahendused kogu Eestis.",
     },
     {
-      icon: <Package className="text-blue-500 w-8 h-8" />,
+      icon: <Package className="text-red-600 w-10 h-10" />,
       title: "Rahvusvaheline kaubavedu",
-      description: "Usaldusväärne rahvusvaheline kaubavedu, keskendudes Eesti–Soome–Eesti liinile.",
-      gradient: "from-blue-100/50 to-blue-200/20",
+      description:
+        "Usaldusväärne rahvusvaheline kaubavedu, keskendudes Eesti–Soome–Eesti liinile.",
     },
     {
-      icon: <Warehouse className="text-emerald-500 w-8 h-8" />,
+      icon: <Warehouse className="text-red-600 w-10 h-10" />,
       title: "Tent-, platvorm- ja erivedu",
-      description: "Kohandatud veod vastavalt teie kauba suurusele ja vajadustele.",
-      gradient: "from-emerald-100/50 to-emerald-200/20",
+      description:
+        "Kohandatud veod vastavalt teie kauba suurusele ja vajadustele.",
     },
   ];
 
   return (
-    <div className="min-h-screen bg-white text-gray-900 flex flex-col items-center px-4 sm:px-6 py-8 sm:py-12">
+    <div className="min-h-screen bg-gray-50 text-gray-900 flex flex-col items-center px-4 sm:px-6 py-12">
       {/* Header */}
-      <div className="text-center mb-10 animate-slideIn">
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 tracking-tight text-gray-900">
+      <div className="text-center mb-12 animate-slideIn">
+        <h1 className="text-5xl lg:text-6xl font-bold mb-4 tracking-tight text-gray-900 relative inline-block">
           Teenused
+          <span className="block w-16 h-1 bg-red-600 mx-auto mt-3"></span>
         </h1>
         <p className="text-base sm:text-lg lg:text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
           Kiire, turvaline ja paindlik kaubavedu.
         </p>
       </div>
 
-      {/* Services */}
-      <div className="grid gap-6 w-full max-w-7xl md:grid-cols-2 lg:grid-cols-3">
+      {/* Services (non-interactive cards) */}
+      <div className="grid gap-8 w-full max-w-7xl md:grid-cols-2 lg:grid-cols-3">
         {services.map((service, index) => (
           <div
             key={index}
-            className={`bg-gradient-to-br ${service.gradient} border border-gray-200 rounded-md p-6 flex flex-col items-center text-center`}
+            className="bg-white border-t-4 border-red-600 shadow-sm p-8 aspect-square flex flex-col items-center justify-center text-center transition-shadow duration-300 hover:shadow-md"
           >
-            <div className="mb-4 flex items-center justify-center w-12 h-12 bg-gray-100 rounded-full">
+            <div className="mb-4 flex items-center justify-center w-14 h-14 bg-gray-100">
               {service.icon}
             </div>
-            <h2 className="font-bold text-lg sm:text-xl mb-2 text-gray-900">{service.title}</h2>
-            <p className="text-gray-700 leading-relaxed text-sm sm:text-base">{service.description}</p>
+            <h2 className="font-bold text-lg sm:text-xl mb-2 text-gray-900">
+              {service.title}
+            </h2>
+            <p className="text-gray-700 leading-relaxed text-sm sm:text-base">
+              {service.description}
+            </p>
           </div>
         ))}
       </div>
 
       {/* Blinking arrow */}
-      <div className="flex flex-col items-center mt-8 mb-6 animate-bounce-subtle">
-        <ArrowDown className="text-red-500 w-8 h-8 animate-pulse" />
+      <div className="flex flex-col items-center mt-12 mb-8 animate-bounce-subtle">
+        <ArrowDown className="text-red-600 w-8 h-8 animate-pulse" />
       </div>
 
       {/* CTA Button */}
-      <div className="text-center animate-slideIn mt-6">
+      <div className="text-center animate-slideIn mt-4">
         <h3 className="text-xl sm:text-2xl font-semibold mb-4 text-gray-900">
           Vajad personaliseeritud lahendust?
         </h3>
         <button
           onClick={() => navigate("/hinnaparing")}
-          className="bg-red-600 hover:bg-red-500 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-md font-semibold text-base sm:text-lg transition-all duration-300 transform hover:scale-105"
+          className="bg-red-600 hover:bg-red-500 text-white px-8 py-4 font-semibold text-lg transition-all duration-300"
         >
           Küsi hinnapakkumist
         </button>

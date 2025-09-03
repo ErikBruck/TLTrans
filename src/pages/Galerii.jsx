@@ -33,10 +33,19 @@ const Galerii = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-900 px-4 sm:px-6 py-12">
+    <div className="bg-gray-50 text-gray-900 px-4 sm:px-6 py-8">
+      {/* Header Section */}
+      <div className="text-center mb-10 animate-slideIn max-w-4xl mx-auto">
+        <h1 className="text-5xl lg:text-6xl font-bold mb-3 tracking-tight relative inline-block">
+          Galerii
+          <span className="block w-16 h-1 bg-red-600 mx-auto mt-3"></span>
+        </h1>
+      </div>
+
+      {/* Gallery Carousel */}
       <div className="max-w-6xl mx-auto flex flex-col items-center">
         {/* Main Image */}
-        <div className="relative w-full h-[300px] sm:h-[400px] md:h-[600px] overflow-hidden rounded-lg shadow-xl border border-gray-200 bg-white cursor-pointer group">
+        <div className="relative w-full h-[300px] sm:h-[400px] md:h-[600px] overflow-hidden rounded-lg shadow-lg border border-gray-200 bg-white cursor-pointer group">
           <img
             src={images[currentIndex]}
             alt={`Truck ${currentIndex + 1}`}
@@ -47,13 +56,13 @@ const Galerii = () => {
           {/* Navigation buttons */}
           <button
             onClick={prevSlide}
-            className="absolute top-1/2 left-4 transform -translate-y-1/2 bg-white/90 hover:bg-white text-gray-700 p-3 rounded-full shadow-lg transition-all duration-200 hover:scale-105"
+            className="absolute top-1/2 left-4 transform -translate-y-1/2 bg-white/90 hover:bg-white text-gray-700 p-3 rounded-full shadow-md transition-all duration-200 hover:scale-105"
           >
             <ChevronLeft className="w-6 h-6" />
           </button>
           <button
             onClick={nextSlide}
-            className="absolute top-1/2 right-4 transform -translate-y-1/2 bg-white/90 hover:bg-white text-gray-700 p-3 rounded-full shadow-lg transition-all duration-200 hover:scale-105"
+            className="absolute top-1/2 right-4 transform -translate-y-1/2 bg-white/90 hover:bg-white text-gray-700 p-3 rounded-full shadow-md transition-all duration-200 hover:scale-105"
           >
             <ChevronRight className="w-6 h-6" />
           </button>
@@ -75,7 +84,7 @@ const Galerii = () => {
           </div>
 
           {/* Image counter */}
-          <div className="absolute top-4 right-4 bg-white/90 text-gray-700 px-3 py-1 rounded-full text-sm font-medium">
+          <div className="absolute top-4 right-4 bg-white/90 text-gray-700 px-3 py-1 rounded-full text-sm font-medium shadow">
             {currentIndex + 1} / {images.length}
           </div>
         </div>
@@ -102,11 +111,11 @@ const Galerii = () => {
       {isModalOpen && (
         <div
           className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4"
-          onClick={closeModal} // Clicking outside image closes modal
+          onClick={closeModal}
         >
           <div
             className="relative max-w-[90vw] max-h-[90vh]"
-            onClick={(e) => e.stopPropagation()} // Clicking image itself does NOT close
+            onClick={(e) => e.stopPropagation()}
           >
             <img
               src={images[currentIndex]}
@@ -137,6 +146,19 @@ const Galerii = () => {
           </div>
         </div>
       )}
+
+      {/* Animations */}
+      <style>
+        {`
+          @keyframes slideIn {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+          }
+          .animate-slideIn {
+            animation: slideIn 1s ease-out forwards;
+          }
+        `}
+      </style>
     </div>
   );
 };
