@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import emailjs from "@emailjs/browser";
 import confetti from "canvas-confetti";
+import { Clipboard } from "lucide-react"; // Using clipboard icon
 
 const Hinnaparing = () => {
   const [formData, setFormData] = useState({
@@ -31,17 +32,16 @@ const Hinnaparing = () => {
 
     emailjs
       .send(
-        "service_6vcgq1s", // Your Service ID
-        "template_7s3639n", // Your Template ID
-        formData, // Form data
-        "K5SlsN_bJSzTDEvJ2" // Your Public Key
+        "service_6vcgq1s",
+        "template_7s3639n",
+        formData,
+        "K5SlsN_bJSzTDEvJ2"
       )
       .then(
         () => {
           setStatus("success");
           setFormData({ from_name: "", from_email: "", message: "" });
 
-          // Fire confetti
           confetti({
             particleCount: 100,
             spread: 70,
@@ -58,68 +58,77 @@ const Hinnaparing = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white text-gray-900 flex flex-col items-center px-6 py-12">
-      {/* Header */}
-      <div className="text-center mb-8 animate-slideIn">
-        <h1 className="text-5xl lg:text-6xl font-bold mb-6 tracking-tight text-gray-900 relative inline-block">
-          Hinnapäring
-          <span className="block w-16 h-1 bg-red-600 mx-auto mt-6"></span>
-        </h1>
-        <p className="text-base sm:text-lg lg:text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
-          Küsi pakkumist!
-        </p>
-      </div>
+    <div className="bg-gray-50 text-gray-900 flex flex-col items-center px-6 py-12">
+      {/* Grey container around the page */}
+      <div className="w-full max-w-3xl p-6 sm:p-8 border border-gray-300 rounded-lg shadow-sm">
+        {/* Header */}
+        <div className="text-center mb-8 animate-slideIn">
+          <div className="flex justify-center mb-4">
+            <Clipboard className="w-12 h-12 text-red-600" />
+          </div>
 
-      {/* Form with red top border + black outline */}
-      <div className="w-full max-w-2xl bg-gray-50 border-t-4 border-red-600 border-4 border-red p-6 sm:p-8 animate-slideIn shadow-sm">
-        <form className="space-y-6" onSubmit={handleSubmit}>
-          {fields.map((field, index) =>
-            field.type === "textarea" ? (
-              <textarea
-                key={index}
-                name={field.name}
-                placeholder={field.placeholder}
-                rows={field.rows}
-                value={formData[field.name]}
-                onChange={handleChange}
-                className="w-full p-3 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-500 border border-gray-300"
-              />
-            ) : (
-              <input
-                key={index}
-                type={field.type}
-                name={field.name}
-                placeholder={field.placeholder}
-                value={formData[field.name]}
-                onChange={handleChange}
-                className="w-full p-3 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-500 border border-gray-300"
-              />
-            )
+          <h1 className="text-5xl lg:text-6xl font-bold mb-6 tracking-tight text-gray-900 relative inline-block">
+            Hinnapäring
+            <span className="block w-16 h-1 bg-red-600 mx-auto mt-6"></span>
+          </h1>
+          <p className="text-base sm:text-lg lg:text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
+            Küsi pakkumist!
+          </p>
+          <p className="mt-2 text-gray-600 text-sm">
+            Tööpäeviti vastame tunni aja jooksul.
+          </p>
+        </div>
+
+        {/* Form with red border */}
+        <div className="w-full bg-gray-50 border-4 border-red-600 p-6 sm:p-8 animate-slideIn shadow-sm">
+          <form className="space-y-6" onSubmit={handleSubmit}>
+            {fields.map((field, index) =>
+              field.type === "textarea" ? (
+                <textarea
+                  key={index}
+                  name={field.name}
+                  placeholder={field.placeholder}
+                  rows={field.rows}
+                  value={formData[field.name]}
+                  onChange={handleChange}
+                  className="w-full p-3 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-500 border border-gray-300"
+                />
+              ) : (
+                <input
+                  key={index}
+                  type={field.type}
+                  name={field.name}
+                  placeholder={field.placeholder}
+                  value={formData[field.name]}
+                  onChange={handleChange}
+                  className="w-full p-3 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-500 border border-gray-300"
+                />
+              )
+            )}
+            <button
+              type="submit"
+              disabled={status === "sending"}
+              className={`w-full py-3 text-white font-semibold transition-all duration-300 ${
+                status === "sending"
+                  ? "bg-gray-400 cursor-not-allowed"
+                  : "bg-red-600 hover:bg-red-500"
+              }`}
+            >
+              {status === "sending" ? "Saadame..." : "Saada"}
+            </button>
+          </form>
+
+          {status === "success" && (
+            <div className="mt-4 text-green-700 font-semibold animate-fadeIn">
+              Pakkumine saadetud! ✅
+            </div>
           )}
-          <button
-            type="submit"
-            disabled={status === "sending"}
-            className={`w-full py-3 text-white font-semibold transition-all duration-300 ${
-              status === "sending"
-                ? "bg-gray-400 cursor-not-allowed"
-                : "bg-red-600 hover:bg-red-500"
-            }`}
-          >
-            {status === "sending" ? "Saadame..." : "Saada"}
-          </button>
-        </form>
-
-        {/* Status Messages */}
-        {status === "success" && (
-          <div className="mt-4 text-green-700 font-semibold animate-fadeIn">
-            Pakkumine saadetud! ✅
-          </div>
-        )}
-        {status === "error" && (
-          <div className="mt-4 text-red-700 font-semibold animate-fadeIn">
-            Midagi läks valesti. Proovi uuesti.
-          </div>
-        )}
+          {status === "error" && (
+            <div className="mt-4 text-red-700 font-semibold animate-fadeIn">
+              Midagi läks valesti. Proovi uuesti.
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Animations */}

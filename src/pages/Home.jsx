@@ -1,13 +1,14 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import Footer from "../components/Footer";
+import backgroundVideo from "../assets/background.mp4"; // import video
 
 const Home = () => {
   return (
     <div className="fixed inset-0 w-screen h-screen overflow-hidden">
       <video
         className="absolute inset-0 w-full h-full object-cover min-w-full min-h-full"
-        src="/background.mp4"
+        src={backgroundVideo} // use imported video
         autoPlay
         muted
         loop

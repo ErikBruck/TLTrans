@@ -1,16 +1,17 @@
 import React, { useState } from "react";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X, Camera } from "lucide-react";
+
+// Import images from src/assets/galerii
+import img1 from "../assets/galerii/rekkapilt1.jpg";
+import img2 from "../assets/galerii/rekkapilt2.jpg";
+import img3 from "../assets/galerii/rekkapilt3.jpg";
+import img4 from "../assets/galerii/rekkapilt4.jpg";
+import img5 from "../assets/galerii/rekkapilt5.jpg";
+import img6 from "../assets/galerii/rekkapilt6.jpg";
+import img7 from "../assets/galerii/rekkapilt7.jpg";
 
 const Galerii = () => {
-  const images = [
-    "/rekkapilt6.jpg",
-    "/rekkapilt2.jpg",
-    "/rekkapilt3.jpg",
-    "/rekkapilt4.jpg",
-    "/rekkapilt5.jpg",
-    "/rekkapilt1.jpg",
-    "/rekkapilt7.jpg",
-  ];
+  const images = [img6, img2, img3, img4, img5, img1, img7];
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -35,17 +36,17 @@ const Galerii = () => {
   return (
     <div className="bg-gray-50 text-gray-900 px-4 sm:px-6 py-8">
       {/* Header Section */}
-      <div className="text-center mb-10 animate-slideIn max-w-4xl mx-auto">
+      <div className="text-center mb-10 animate-slideIn max-w-4xl mx-auto flex flex-col items-center">
+        <Camera className="text-red-600 w-12 h-12 mb-3" />
         <h1 className="text-5xl lg:text-6xl font-bold mb-3 tracking-tight relative inline-block">
           Galerii
           <span className="block w-16 h-1 bg-red-600 mx-auto mt-3"></span>
         </h1>
       </div>
 
-      {/* Gallery Carousel */}
+      {/* Main Carousel */}
       <div className="max-w-6xl mx-auto flex flex-col items-center">
-        {/* Main Image */}
-        <div className="relative w-full h-[300px] sm:h-[400px] md:h-[600px] overflow-hidden rounded-lg shadow-lg border border-gray-200 bg-white cursor-pointer group">
+        <div className="relative w-full h-[400px] md:h-[600px] overflow-hidden rounded-lg shadow-lg border border-gray-200 bg-white cursor-pointer group">
           <img
             src={images[currentIndex]}
             alt={`Truck ${currentIndex + 1}`}
@@ -67,22 +68,6 @@ const Galerii = () => {
             <ChevronRight className="w-6 h-6" />
           </button>
 
-          {/* Dots */}
-          <div className="absolute bottom-6 w-full flex justify-center space-x-2">
-            {images.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => setCurrentIndex(index)}
-                className={`h-2.5 rounded-full cursor-pointer transition-all duration-300 ${
-                  currentIndex === index
-                    ? "bg-red-600 w-8"
-                    : "bg-white/70 hover:bg-white/90 w-2.5"
-                }`}
-                aria-label={`Go to slide ${index + 1}`}
-              ></button>
-            ))}
-          </div>
-
           {/* Image counter */}
           <div className="absolute top-4 right-4 bg-white/90 text-gray-700 px-3 py-1 rounded-full text-sm font-medium shadow">
             {currentIndex + 1} / {images.length}
@@ -90,13 +75,13 @@ const Galerii = () => {
         </div>
 
         {/* Thumbnails */}
-        <div className="mt-6 flex justify-center space-x-3 overflow-x-auto pb-2">
+        <div className="mt-6 grid grid-cols-7 gap-3">
           {images.map((image, index) => (
             <img
               key={index}
               src={image}
               alt={`Thumbnail ${index + 1}`}
-              className={`w-16 h-16 sm:w-20 sm:h-20 object-cover cursor-pointer rounded-lg border-2 transition-all duration-200 hover:scale-105 ${
+              className={`w-full h-32 md:h-40 object-cover cursor-pointer rounded-lg border-2 transition-all duration-200 hover:scale-105 ${
                 currentIndex === index
                   ? "border-red-600 shadow-md"
                   : "border-gray-200 hover:border-gray-300"
@@ -120,8 +105,9 @@ const Galerii = () => {
             <img
               src={images[currentIndex]}
               alt={`Truck ${currentIndex + 1}`}
-              className="w-full h-full object-contain rounded-lg"
+              className="w-auto max-w-full max-h-[90vh] h-auto object-contain rounded-lg"
             />
+
             {/* Close button */}
             <button
               onClick={closeModal}
