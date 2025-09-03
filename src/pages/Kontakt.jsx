@@ -1,5 +1,5 @@
 import React from "react";
-import { Phone, Mail, MapPin } from "lucide-react";
+import { Phone, Mail, MapPin, Send } from "lucide-react"; // Import Send icon
 
 const Kontakt = () => {
   const contactInfo = [
@@ -8,6 +8,7 @@ const Kontakt = () => {
       title: "Telefon",
       content: "+372 5559 5100",
       link: "tel:+37255595100",
+      extraText: "Tööpäeviti vastame kell 9:00 - 17:00.",
     },
     {
       icon: <MapPin className="text-green-600 w-10 h-10" />,
@@ -20,6 +21,7 @@ const Kontakt = () => {
       title: "E-post",
       content: "info@tl-trans.ee",
       link: "mailto:info@tl-trans.ee",
+      extraText: "Tööpäeviti vastame tunni jooksul.",
     },
   ];
 
@@ -27,12 +29,17 @@ const Kontakt = () => {
     <div className="bg-gray-50 text-gray-900 flex flex-col items-center px-4 sm:px-6 py-4">
       {/* Header */}
       <div className="text-center mb-10 animate-slideIn">
+        {/* Paperplane Icon */}
+        <div className="flex justify-center mb-4">
+          <Send className="w-12 h-12 text-red-600" />
+        </div>
+
         <h1 className="text-5xl lg:text-6xl font-bold mb-3 tracking-tight relative inline-block">
           Kontakt
           <span className="block w-16 h-1 bg-red-600 mx-auto mt-3"></span>
         </h1>
         <p className="text-base sm:text-lg lg:text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
-          Võta meiega ühendust.
+          Võta meiega ühendust!
         </p>
       </div>
 
@@ -68,16 +75,21 @@ const Kontakt = () => {
                 </div>
               </>
             ) : (
-              <a
-                href={contact.link}
-                className={`text-gray-700 mt-2 transition-all duration-300 hover:scale-110 ${
-                  contact.title === "E-post"
-                    ? "hover:text-blue-500"
-                    : "hover:text-red-500"
-                }`}
-              >
-                {contact.content}
-              </a>
+              <>
+                <a
+                  href={contact.link}
+                  className={`text-gray-700 mt-2 transition-all duration-300 hover:scale-110 ${
+                    contact.title === "E-post" ? "hover:text-blue-500" : "hover:text-red-500"
+                  }`}
+                >
+                  {contact.content}
+                </a>
+                {contact.extraText && (
+                  <p className="text-gray-500 text-sm mt-3 italic">
+                    {contact.extraText}
+                  </p>
+                )}
+              </>
             )}
           </div>
         ))}
