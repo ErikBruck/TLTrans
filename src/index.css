@@ -7,6 +7,9 @@
 :root {
   font-family: "Poppins", sans-serif;
   color-scheme: dark;
+
+  /* For mobile viewport height fix */
+  --vh: 100%;
 }
 
 @layer base {
@@ -14,7 +17,26 @@
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+
+    /* Use scroll on mobile for better iOS support */
     background-attachment: fixed;
+
+    /* Default desktop min-height */
     min-height: 100vh;
+
+    /* Ensure the body fills the viewport correctly on mobile */
+    height: calc(var(--vh, 1vh) * 100);
+  }
+}
+
+/* Mobile-specific adjustments */
+@media (max-width: 768px) {
+  :root {
+    --vh: 1vh;
+  }
+
+  body {
+    background-attachment: scroll; /* fixes iOS issue */
+    min-height: calc(var(--vh, 1vh) * 100);
   }
 }
