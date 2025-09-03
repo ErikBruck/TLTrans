@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Menu, X } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import logo from "../assets/logo.jpeg";
 import { navItems as originalNavItems } from "../constants";
 
@@ -23,6 +23,8 @@ const Navbar = () => {
 
   const dropdownRef = useRef();
   const drawerRef = useRef();
+  const location = useLocation();
+  const currentPath = location.pathname;
 
   const toggleNavbar = () => setMobileDrawerOpen(!mobileDrawerOpen);
 
@@ -31,13 +33,9 @@ const Navbar = () => {
     setDropdownOpen(false);
   };
 
-  // Close dropdown if clicked outside anywhere
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target)
-      ) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
         setDropdownOpen(false);
       }
     };
@@ -45,7 +43,6 @@ const Navbar = () => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Close mobile drawer if background overlay clicked
   const handleDrawerClick = (e) => {
     if (drawerRef.current && e.target === drawerRef.current) {
       setMobileDrawerOpen(false);
@@ -71,7 +68,8 @@ const Navbar = () => {
             <li key={index}>
               <Link
                 to={item.href}
-                className="inline-block text-white text-lg font-light italic transform transition duration-200 hover:scale-105 active:scale-95 hover:text-red-700"
+                className={`inline-block text-lg font-light italic transform transition duration-200 hover:scale-105 active:scale-95
+                  ${currentPath === item.href ? "text-red-600 border-b-2 border-red-600" : "text-white hover:text-red-700"}`}
               >
                 {item.label}
               </Link>
@@ -94,8 +92,9 @@ const Navbar = () => {
                 </div>
               </button>
             ) : (
-              <ul className="absolute left-1/2 -translate-x-1/2 mt-2 flex flex-col items-center py-1 z-50 origin-top animate-slideDown"
-                  style={{ width: "28px" }}
+              <ul
+                className="absolute left-1/2 -translate-x-1/2 mt-2 flex flex-col items-center py-1 z-50 origin-top animate-slideDown"
+                style={{ width: "28px" }}
               >
                 {languagesData.map((l) => (
                   <li
@@ -130,8 +129,9 @@ const Navbar = () => {
                 <li key={index}>
                   <Link
                     to={item.href}
-                    className="inline-block text-white text-2xl font-light italic transform transition duration-200 hover:scale-105 active:scale-95 hover:text-red-700"
                     onClick={() => setMobileDrawerOpen(false)}
+                    className={`inline-block text-2xl font-light italic transform transition duration-200 hover:scale-105 active:scale-95
+                      ${currentPath === item.href ? "text-red-600 border-b-2 border-red-600" : "text-white hover:text-red-700"}`}
                   >
                     {item.label}
                   </Link>
