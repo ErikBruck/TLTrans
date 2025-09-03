@@ -1,3 +1,3 @@
-Website for TLTrans with some interactive capability.
+Website for TLTrans with interactive capability.
 
 Vite, React, TailwindCSS, EmailJS.
