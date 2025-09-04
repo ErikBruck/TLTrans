@@ -3,12 +3,15 @@ import { Menu, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import logo from "../assets/logo.jpeg";
 import { navItems as originalNavItems } from "../constants";
+import { translations } from "../constants/translations.js";
 
-// Flags from src/assets
+// Flags
 import eestilipp from "../assets/eestilipp.png";
 import britilipp from "../assets/britilipp.png";
 import soomelipp from "../assets/soomelipp.png";
 import venelipp from "../assets/venelipp.jpeg";
+
+import { useLanguage } from "../contexts/LanguageContext.jsx";
 
 const languagesData = [
   { code: "et", img: eestilipp, alt: "Eesti" },
@@ -19,7 +22,6 @@ const languagesData = [
 
 const Navbar = () => {
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
-  const [language, setLanguage] = useState("et");
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
   const dropdownRef = useRef();
@@ -27,11 +29,14 @@ const Navbar = () => {
   const location = useLocation();
   const currentPath = location.pathname;
 
+  const { language, changeLanguage } = useLanguage();
+
   const toggleNavbar = () => setMobileDrawerOpen(!mobileDrawerOpen);
 
-  const changeLanguage = (lang) => {
-    setLanguage(lang);
-    setDropdownOpen(false);
+  const handleDrawerClick = (e) => {
+    if (drawerRef.current && e.target === drawerRef.current) {
+      setMobileDrawerOpen(false);
+    }
   };
 
   useEffect(() => {
@@ -44,13 +49,11 @@ const Navbar = () => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const handleDrawerClick = (e) => {
-    if (drawerRef.current && e.target === drawerRef.current) {
-      setMobileDrawerOpen(false);
-    }
-  };
-
-  const navItems = originalNavItems;
+  // Map translations to original hrefs to preserve order
+  const navItems = translations[language].nav.map((label, idx) => ({
+    label,
+    href: originalNavItems[idx].href,
+  }));
 
   return (
     <nav className="sticky top-0 z-50 py-5 bg-black shadow-md">
@@ -101,7 +104,7 @@ const Navbar = () => {
                   <li
                     key={l.code}
                     className="w-7 h-5 overflow-hidden cursor-pointer mb-1 transform transition-transform duration-200 hover:scale-110 last:mb-0"
-                    onClick={() => changeLanguage(l.code)}
+                    onClick={() => { changeLanguage(l.code); setDropdownOpen(false); }}
                   >
                     <img src={l.img} alt={l.alt} className="w-full h-full object-cover" />
                   </li>

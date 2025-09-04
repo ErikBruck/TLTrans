@@ -1,66 +1,60 @@
 import React from "react";
-import { Phone, Mail, MapPin, Send } from "lucide-react"; // Import Send icon
+import { Phone, Mail, MapPin, Send } from "lucide-react";
+import { useLanguage } from "../contexts/LanguageContext.jsx";
+import { translations } from "../constants/translations.js";
 
 const Kontakt = () => {
-  const contactInfo = [
-    {
-      icon: <Phone className="text-red-600 w-10 h-10" />,
-      title: "Telefon",
-      content: "+372 5559 5100",
-      link: "tel:+37255595100",
-      extraText: "Tööpäeviti vastame kell 9:00 - 17:00.",
-    },
-    {
-      icon: <MapPin className="text-green-600 w-10 h-10" />,
-      title: "Asukoht",
-      content: "Laagri, Estonia",
-      hasMap: true,
-    },
-    {
-      icon: <Mail className="text-blue-500 w-10 h-10" />,
-      title: "E-post",
-      content: "info@tl-trans.ee",
-      link: "mailto:info@tl-trans.ee",
-      extraText: "Tööpäeviti vastame tunni jooksul.",
-    },
-  ];
+  const { language } = useLanguage();
+  const t = translations[language]?.kontakt || translations["et"].kontakt;
+
+  const iconMap = {
+    "Telefon": <Phone className="text-red-600 w-10 h-10" />,
+    "Phone": <Phone className="text-red-600 w-10 h-10" />,
+    "Puhelin": <Phone className="text-red-600 w-10 h-10" />,
+    "Телефон": <Phone className="text-red-600 w-10 h-10" />,
+    "Asukoht": <MapPin className="text-green-600 w-10 h-10" />,
+    "Location": <MapPin className="text-green-600 w-10 h-10" />,
+    "Sijainti": <MapPin className="text-green-600 w-10 h-10" />,
+    "Адрес": <MapPin className="text-green-600 w-10 h-10" />,
+    "E-post": <Mail className="text-blue-500 w-10 h-10" />,
+    "Email": <Mail className="text-blue-500 w-10 h-10" />,
+    "Sähköposti": <Mail className="text-blue-500 w-10 h-10" />,
+    "Электронная почта": <Mail className="text-blue-500 w-10 h-10" />,
+  };
 
   return (
     <div className="bg-gray-50 text-gray-900 flex flex-col items-center px-4 sm:px-6 py-4">
       {/* Header */}
       <div className="text-center mb-10 animate-slideIn">
-        {/* Paperplane Icon */}
         <div className="flex justify-center mb-4">
           <Send className="w-12 h-12 text-red-600" />
         </div>
-
         <h1 className="text-5xl lg:text-6xl font-bold mb-3 tracking-tight relative inline-block">
-          Kontakt
+          {t.title}
           <span className="block w-16 h-1 bg-red-600 mx-auto mt-3"></span>
         </h1>
         <p className="text-base sm:text-lg lg:text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
-          Võta meiega ühendust!
+          {t.subtitle}
         </p>
       </div>
 
       {/* Contact Cards */}
       <div className="grid gap-6 w-full max-w-7xl md:grid-cols-2 lg:grid-cols-3">
-        {contactInfo.map((contact, index) => (
+        {t.cards.map((contact, index) => (
           <div
             key={index}
             className="bg-white border-t-4 border-red-600 shadow-sm p-6 flex flex-col items-center text-center transition-shadow duration-300 hover:shadow-md aspect-square"
           >
             <div className="mb-4 flex items-center justify-center w-14 h-14 bg-gray-100 rounded-full">
-              {contact.icon}
+              {iconMap[contact.title]}
             </div>
             <h2 className="font-bold text-lg sm:text-xl mb-2 text-gray-900">
               {contact.title}
             </h2>
+
             {contact.hasMap ? (
               <>
-                <p className="text-gray-700 mb-4 text-sm sm:text-base">
-                  {contact.content}
-                </p>
+                <p className="text-gray-700 mb-4 text-sm sm:text-base">{contact.content}</p>
                 <div className="w-full h-32 overflow-hidden rounded">
                   <iframe
                     title="Google Map"
@@ -79,15 +73,13 @@ const Kontakt = () => {
                 <a
                   href={contact.link}
                   className={`text-gray-700 mt-2 transition-all duration-300 hover:scale-110 ${
-                    contact.title === "E-post" ? "hover:text-blue-500" : "hover:text-red-500"
+                    contact.title.includes("post") || contact.title.includes("mail") || contact.title.includes("Email") || contact.title.includes("почта") ? "hover:text-blue-500" : "hover:text-red-500"
                   }`}
                 >
                   {contact.content}
                 </a>
                 {contact.extraText && (
-                  <p className="text-gray-500 text-sm mt-3 italic">
-                    {contact.extraText}
-                  </p>
+                  <p className="text-gray-500 text-sm mt-3 italic">{contact.extraText}</p>
                 )}
               </>
             )}
