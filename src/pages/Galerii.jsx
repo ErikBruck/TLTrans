@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import { ChevronLeft, ChevronRight, X, Camera } from "lucide-react";
+import { useLanguage } from "../contexts/LanguageContext.jsx";
+import { translations } from "../constants/translations.js";
 
-// Import images from src/assets/galerii
+// Import images
 import img1 from "../assets/galerii/rekkapilt1.jpg";
 import img2 from "../assets/galerii/rekkapilt2.jpg";
 import img3 from "../assets/galerii/rekkapilt3.jpg";
@@ -11,8 +13,10 @@ import img6 from "../assets/galerii/rekkapilt6.jpg";
 import img7 from "../assets/galerii/rekkapilt7.jpg";
 
 const Galerii = () => {
-  const images = [img6, img2, img3, img4, img5, img1, img7];
+  const { language } = useLanguage();
+  const t = translations[language].galerii;
 
+  const images = [img6, img2, img3, img4, img5, img1, img7];
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -35,11 +39,11 @@ const Galerii = () => {
 
   return (
     <div className="bg-gray-50 text-gray-900 px-4 sm:px-6 py-8">
-      {/* Header Section */}
+      {/* Header */}
       <div className="text-center mb-10 animate-slideIn max-w-4xl mx-auto flex flex-col items-center">
         <Camera className="text-red-600 w-12 h-12 mb-3" />
         <h1 className="text-5xl lg:text-6xl font-bold mb-3 tracking-tight relative inline-block">
-          Galerii
+          {t.title}
           <span className="block w-16 h-1 bg-red-600 mx-auto mt-3"></span>
         </h1>
       </div>
@@ -49,7 +53,7 @@ const Galerii = () => {
         <div className="relative w-full h-[400px] md:h-[600px] overflow-hidden rounded-lg shadow-lg border border-gray-200 bg-white cursor-pointer group">
           <img
             src={images[currentIndex]}
-            alt={`Truck ${currentIndex + 1}`}
+            alt={`${t.imageAlt} ${currentIndex + 1}`}
             className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
             onClick={() => openModal(currentIndex)}
           />
@@ -80,7 +84,7 @@ const Galerii = () => {
             <img
               key={index}
               src={image}
-              alt={`Thumbnail ${index + 1}`}
+              alt={`${t.imageAlt} ${index + 1}`}
               className={`w-full h-32 md:h-40 object-cover cursor-pointer rounded-lg border-2 transition-all duration-200 hover:scale-105 ${
                 currentIndex === index
                   ? "border-red-600 shadow-md"
@@ -104,7 +108,7 @@ const Galerii = () => {
           >
             <img
               src={images[currentIndex]}
-              alt={`Truck ${currentIndex + 1}`}
+              alt={`${t.imageAlt} ${currentIndex + 1}`}
               className="w-auto max-w-full max-h-[90vh] h-auto object-contain rounded-lg"
             />
 
