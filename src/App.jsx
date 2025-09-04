@@ -9,6 +9,8 @@ import Hinnaparing from "./pages/Hinnapäring";
 import Galerii from "./pages/Galerii";
 import Meist from "./pages/Meist";
 
+import { LanguageProvider } from "./contexts/LanguageContext.jsx";
+
 const AppRoutes = () => {
   const location = useLocation();
 
@@ -28,11 +30,13 @@ const AppRoutes = () => {
 
 const App = () => {
   return (
-    <Router>
-      <Layout>
-        <AppRoutes />
-      </Layout>
-    </Router>
+    <LanguageProvider>
+      <Router>
+        <Layout>
+          <AppRoutes />
+        </Layout>
+      </Router>
+    </LanguageProvider>
   );
 };
 
