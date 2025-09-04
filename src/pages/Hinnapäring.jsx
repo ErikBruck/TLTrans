@@ -1,9 +1,14 @@
 import React, { useState } from "react";
 import emailjs from "@emailjs/browser";
 import confetti from "canvas-confetti";
-import { Clipboard } from "lucide-react"; // Using clipboard icon
+import { Clipboard } from "lucide-react";
+import { useLanguage } from "../contexts/LanguageContext.jsx";
+import { translations } from "../constants/translations.js";
 
 const Hinnaparing = () => {
+  const { language } = useLanguage();
+  const t = translations[language]?.hinnaparing || translations["et"].hinnaparing;
+
   const [formData, setFormData] = useState({
     from_name: "",
     from_email: "",
@@ -11,15 +16,11 @@ const Hinnaparing = () => {
   });
   const [status, setStatus] = useState(""); // "", "sending", "success", "error"
 
-  const fields = [
-    { placeholder: "Nimi", type: "text", name: "from_name" },
-    { placeholder: "E-post", type: "email", name: "from_email" },
-    {
-      placeholder: "Kirjeldage oma vedu",
-      type: "textarea",
-      rows: 10,
-      name: "message",
-    },
+  // Ensure fields is an array for mapping
+  const fields = t.fieldsArray || [
+    { name: "from_name", type: "text", placeholder: t.fields?.from_name || "Nimi" },
+    { name: "from_email", type: "email", placeholder: t.fields?.from_email || "E-post" },
+    { name: "message", type: "textarea", rows: 10, placeholder: t.fields?.message || "Kirjeldage oma vedu" },
   ];
 
   const handleChange = (e) => {
@@ -31,23 +32,13 @@ const Hinnaparing = () => {
     setStatus("sending");
 
     emailjs
-      .send(
-        "service_6vcgq1s",
-        "template_7s3639n",
-        formData,
-        "K5SlsN_bJSzTDEvJ2"
-      )
+      .send("service_6vcgq1s", "template_7s3639n", formData, "K5SlsN_bJSzTDEvJ2")
       .then(
         () => {
           setStatus("success");
           setFormData({ from_name: "", from_email: "", message: "" });
 
-          confetti({
-            particleCount: 100,
-            spread: 70,
-            origin: { y: 0.6 },
-          });
-
+          confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
           setTimeout(() => setStatus(""), 3000);
         },
         () => {
@@ -59,27 +50,23 @@ const Hinnaparing = () => {
 
   return (
     <div className="bg-gray-50 text-gray-900 flex flex-col items-center px-6 py-12">
-      {/* Grey container around the page */}
       <div className="w-full max-w-3xl p-6 sm:p-8 border border-gray-300 rounded-lg shadow-sm">
         {/* Header */}
         <div className="text-center mb-8 animate-slideIn">
           <div className="flex justify-center mb-4">
             <Clipboard className="w-12 h-12 text-red-600" />
           </div>
-
           <h1 className="text-5xl lg:text-6xl font-bold mb-6 tracking-tight text-gray-900 relative inline-block">
-            Hinnapäring
+            {t.title || "Hinnapäring"}
             <span className="block w-16 h-1 bg-red-600 mx-auto mt-6"></span>
           </h1>
           <p className="text-base sm:text-lg lg:text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
-            Küsi pakkumist!
+            {t.subtitle || "Küsi pakkumist!"}
           </p>
-          <p className="mt-2 text-gray-600 text-sm">
-            Tööpäeviti vastame tunni aja jooksul.
-          </p>
+          <p className="mt-2 text-gray-600 text-sm">{t.note || "Tööpäeviti vastame tunni aja jooksul."}</p>
         </div>
 
-        {/* Form with red border */}
+        {/* Form */}
         <div className="w-full bg-gray-50 border-4 border-red-600 p-6 sm:p-8 animate-slideIn shadow-sm">
           <form className="space-y-6" onSubmit={handleSubmit}>
             {fields.map((field, index) =>
@@ -109,23 +96,21 @@ const Hinnaparing = () => {
               type="submit"
               disabled={status === "sending"}
               className={`w-full py-3 text-white font-semibold transition-all duration-300 ${
-                status === "sending"
-                  ? "bg-gray-400 cursor-not-allowed"
-                  : "bg-red-600 hover:bg-red-500"
+                status === "sending" ? "bg-gray-400 cursor-not-allowed" : "bg-red-600 hover:bg-red-500"
               }`}
             >
-              {status === "sending" ? "Saadame..." : "Saada"}
+              {status === "sending" ? t.sending || "Saadame..." : t.cta || "Saada"}
             </button>
           </form>
 
           {status === "success" && (
             <div className="mt-4 text-green-700 font-semibold animate-fadeIn">
-              Pakkumine saadetud! ✅
+              {t.success || "Pakkumine saadetud! ✅"}
             </div>
           )}
           {status === "error" && (
             <div className="mt-4 text-red-700 font-semibold animate-fadeIn">
-              Midagi läks valesti. Proovi uuesti.
+              {t.error || "Midagi läks valesti. Proovi uuesti."}
             </div>
           )}
         </div>

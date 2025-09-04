@@ -1,8 +1,13 @@
 import React from "react";
 import { Info } from "lucide-react"; // Import Info icon
 import truckImg from "../assets/galerii/rekkapilt1.jpg"; // Import the image
+import { useLanguage } from "../contexts/LanguageContext.jsx";
+import { translations } from "../constants/translations.js";
 
 const Meist = () => {
+  const { language } = useLanguage();
+  const t = translations[language].meist;
+
   return (
     <div className="bg-gray-50 text-gray-900 flex flex-col items-center px-4 sm:px-6 py-12">
       {/* Content Container with sharp edges */}
@@ -15,26 +20,14 @@ const Meist = () => {
           </div>
 
           <h1 className="text-5xl lg:text-6xl font-bold mb-3 tracking-tight relative inline-block">
-            Meist
+            {t.title}
             <span className="block w-16 h-1 bg-red-600 mx-auto mt-3"></span>
           </h1>
 
           <div className="text-lg lg:text-xl text-gray-700 leading-relaxed space-y-6 mt-6">
-            <p>
-              TL-Trans on usaldusväärne transpordiettevõte enam kui{" "}
-              <span className="text-red-500 font-medium">10-aastase kogemusega.</span>{" "}
-              Pakume kvaliteetset ja professionaalset transporditeenust nii Eestis kui ka rahvusvaheliselt.
-            </p>
-
-            <p>
-              Meie kogemus ja professionaalne meeskond tagavad, et teie{" "}
-              <span className="text-red-500 font-medium">kaup jõuab sihtkohta turvaliselt ja õigeaegselt.</span>
-            </p>
-
-            <p>
-              Tent-, platvorm- ja erivedu{" "}
-              <span className="text-red-500 font-medium">vastavalt teie vajadusele.</span>
-            </p>
+            {t.paragraphs.map((para, index) => (
+              <p key={index}>{para}</p>
+            ))}
           </div>
         </div>
 
@@ -51,7 +44,7 @@ const Meist = () => {
 
           {/* Caption */}
           <p className="text-center text-sm text-gray-600 mt-4 italic">
-            Kaasaegsed veokid tagavad kiire ja usaldusväärse teenuse.
+            {t.caption}
           </p>
         </div>
       </div>
