@@ -20,7 +20,7 @@ const Footer = ({ className }) => {
           className="flex items-center gap-2 hover:text-blue-400 transform transition-transform duration-200 hover:scale-110"
         >
           <FaEnvelope />
-          <span className="truncate">info@tltrans.ee</span>
+          <span className="truncate">info@tl-trans.ee</span>
         </a>
       </div>
 

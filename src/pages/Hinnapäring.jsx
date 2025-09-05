@@ -16,12 +16,16 @@ const Hinnaparing = () => {
   });
   const [status, setStatus] = useState(""); // "", "sending", "success", "error"
 
-  // Ensure fields is an array for mapping
   const fields = t.fieldsArray || [
     { name: "from_name", type: "text", placeholder: t.fields?.from_name || "Nimi" },
     { name: "from_email", type: "email", placeholder: t.fields?.from_email || "E-post" },
     { name: "message", type: "textarea", rows: 10, placeholder: t.fields?.message || "Kirjeldage oma vedu" },
   ];
+
+  // Debug: check env variables
+  console.log("EmailJS Service ID:", import.meta.env.VITE_EMAILJS_SERVICE_ID);
+  console.log("EmailJS Template ID:", import.meta.env.VITE_EMAILJS_TEMPLATE_ID);
+  console.log("EmailJS Public Key:", import.meta.env.VITE_EMAILJS_PUBLIC_KEY);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -32,25 +36,38 @@ const Hinnaparing = () => {
     setStatus("sending");
 
     emailjs
-      .send("service_6vcgq1s", "template_7s3639n", formData, "K5SlsN_bJSzTDEvJ2")
+      .send(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        formData,
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+      )
       .then(
-        () => {
+        (result) => {
+          console.log("EmailJS success:", result.text);
           setStatus("success");
           setFormData({ from_name: "", from_email: "", message: "" });
-
           confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
           setTimeout(() => setStatus(""), 3000);
-        },
-        () => {
-          setStatus("error");
-          setTimeout(() => setStatus(""), 3000);
         }
-      );
+      )
+      .catch((error) => {
+        console.error("EmailJS error:", error);
+        setStatus("error");
+        setTimeout(() => setStatus(""), 3000);
+      });
   };
 
   return (
     <div className="bg-gray-50 text-gray-900 flex flex-col items-center px-6 py-12">
-      <div className="w-full max-w-3xl p-6 sm:p-8 border border-gray-300 rounded-lg shadow-sm">
+      <div className="w-full max-w-3xl p-6 sm:p-8 border border-gray-300 rounded-lg shadow-sm relative">
+        {/* Sending overlay */}
+        {status === "sending" && (
+          <div className="absolute inset-0 bg-white bg-opacity-70 flex items-center justify-center z-10 rounded-lg">
+            <div className="text-red-600 font-semibold text-lg animate-pulse">Saadame...</div>
+          </div>
+        )}
+
         {/* Header */}
         <div className="text-center mb-8 animate-slideIn">
           <div className="flex justify-center mb-4">
@@ -68,7 +85,7 @@ const Hinnaparing = () => {
 
         {/* Form */}
         <div className="w-full bg-gray-50 border-4 border-red-600 p-6 sm:p-8 animate-slideIn shadow-sm">
-          <form className="space-y-6" onSubmit={handleSubmit}>
+          <form className="space-y-6 relative" onSubmit={handleSubmit}>
             {fields.map((field, index) =>
               field.type === "textarea" ? (
                 <textarea
@@ -134,6 +151,14 @@ const Hinnaparing = () => {
           }
           .animate-fadeIn {
             animation: fadeIn 0.5s ease-out forwards;
+          }
+
+          @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+          }
+          .animate-pulse {
+            animation: pulse 1s infinite;
           }
         `}
       </style>
