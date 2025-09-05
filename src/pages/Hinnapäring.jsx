@@ -30,11 +30,10 @@ const Hinnaparing = () => {
     e.preventDefault();
     setStatus("sending");
 
-    // Template parameters for EmailJS
     const templateParams = {
       from_name: formData.from_name,
       message: formData.message,
-      reply_to: formData.from_email, // crucial for Reply-To header
+      reply_to: formData.from_email,
     };
 
     emailjs
@@ -44,14 +43,12 @@ const Hinnaparing = () => {
         templateParams,
         import.meta.env.VITE_EMAILJS_PUBLIC_KEY
       )
-      .then(
-        () => {
-          setStatus("success");
-          setFormData({ from_name: "", from_email: "", message: "" });
-          confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
-          setTimeout(() => setStatus(""), 3000);
-        }
-      )
+      .then(() => {
+        setStatus("success");
+        setFormData({ from_name: "", from_email: "", message: "" });
+        confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+        setTimeout(() => setStatus(""), 3000);
+      })
       .catch((error) => {
         console.error("EmailJS error:", error);
         setStatus("error");
@@ -61,7 +58,7 @@ const Hinnaparing = () => {
 
   return (
     <div className="bg-gray-50 text-gray-900 flex flex-col items-center px-6 py-12">
-      <div className="w-full max-w-3xl p-6 sm:p-8 border border-gray-300 rounded-lg shadow-sm relative">
+      <div className="w-full max-w-3xl p-6 sm:p-8 border border-black rounded-lg shadow-sm relative">
         {/* Sending overlay */}
         {status === "sending" && (
           <div className="absolute inset-0 bg-white bg-opacity-70 flex items-center justify-center z-10 rounded-lg">
@@ -85,7 +82,7 @@ const Hinnaparing = () => {
         </div>
 
         {/* Form */}
-        <div className="w-full bg-gray-50 border-4 border-red-600 p-6 sm:p-8 animate-slideIn shadow-sm">
+        <div className="w-full bg-gray-50 border-4 border-red-600 rounded-lg p-6 sm:p-8 animate-slideIn shadow-sm">
           <form className="space-y-6 relative" onSubmit={handleSubmit}>
             {fields.map((field, index) =>
               field.type === "textarea" ? (
@@ -131,6 +128,23 @@ const Hinnaparing = () => {
               {t.error || "Midagi läks valesti. Proovi uuesti."}
             </div>
           )}
+        </div>
+
+        {/* FAQ / collapsible section */}
+        <div className="mt-8 max-w-2xl mx-auto">
+          <details className="mb-2 p-4 bg-gray-50 rounded-lg border border-gray-200">
+            <summary className="font-semibold cursor-pointer">Kas ma saan lisada erisoove?</summary>
+            <p className="mt-2 text-gray-700">
+              Jah! Lisage kõik erisoovid Kirjelduse lahtrisse.
+            </p>
+          </details>
+
+          <details className="mb-2 p-4 bg-gray-50 rounded-lg border border-gray-200">
+            <summary className="font-semibold cursor-pointer">Kui kiiresti saan vastuse?</summary>
+            <p className="mt-2 text-gray-700">
+              Tööpäeviti tavaliselt tunni jooksul. Kui päring saadetakse nädalavahetusel, vastame esimesel tööpäeval.
+            </p>
+          </details>
         </div>
       </div>
 
