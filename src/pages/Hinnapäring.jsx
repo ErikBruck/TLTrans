@@ -22,11 +22,6 @@ const Hinnaparing = () => {
     { name: "message", type: "textarea", rows: 10, placeholder: t.fields?.message || "Kirjeldage oma vedu" },
   ];
 
-  // Debug: check env variables
-  console.log("EmailJS Service ID:", import.meta.env.VITE_EMAILJS_SERVICE_ID);
-  console.log("EmailJS Template ID:", import.meta.env.VITE_EMAILJS_TEMPLATE_ID);
-  console.log("EmailJS Public Key:", import.meta.env.VITE_EMAILJS_PUBLIC_KEY);
-
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
@@ -35,16 +30,22 @@ const Hinnaparing = () => {
     e.preventDefault();
     setStatus("sending");
 
+    // Template parameters for EmailJS
+    const templateParams = {
+      from_name: formData.from_name,
+      message: formData.message,
+      reply_to: formData.from_email, // crucial for Reply-To header
+    };
+
     emailjs
       .send(
         import.meta.env.VITE_EMAILJS_SERVICE_ID,
         import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-        formData,
+        templateParams,
         import.meta.env.VITE_EMAILJS_PUBLIC_KEY
       )
       .then(
-        (result) => {
-          console.log("EmailJS success:", result.text);
+        () => {
           setStatus("success");
           setFormData({ from_name: "", from_email: "", message: "" });
           confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
