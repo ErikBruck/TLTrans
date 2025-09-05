@@ -3,7 +3,7 @@ import { FaFacebookF, FaInstagram, FaPhone, FaEnvelope } from "react-icons/fa";
 
 const Footer = ({ className }) => {
   return (
-    <footer className={`bg-black text-center py-8 space-y-6 w-full ${className}`}>
+    <footer className={`bg-black text-center py-7 space-y-4 w-full ${className}`}>
       <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 text-white/90 text-xs sm:text-sm font-light tracking-widest uppercase px-4">
         <a
           href="tel:+37255595100"
@@ -24,7 +24,7 @@ const Footer = ({ className }) => {
         </a>
       </div>
 
-      <div className="flex justify-center space-x-8 mt-4">
+      <div className="flex justify-center space-x-8 mt-2">
         <a
           href="https://www.facebook.com/profile.php?id=100057526844820"
           target="_blank"
