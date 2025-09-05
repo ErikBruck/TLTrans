@@ -65,14 +65,20 @@ export const translations = {
       subtitle: "Küsi pakkumist!",
       note: "Tööpäeviti vastame tunni aja jooksul.",
       fields: {
-        name: "Nimi",
-        email: "E-post",
+        from_name: "Nimi",
+        from_email: "E-post",
         message: "Kirjeldage oma vedu",
       },
-      submit: "Saada",
+      cta: "Saada",
       sending: "Saadame...",
       success: "Pakkumine saadetud! ✅",
       error: "Midagi läks valesti. Proovi uuesti.",
+      faq: {
+        question1: "Kas ma saan lisada erisoove?",
+        answer1: "Jah! Lisage kõik erisoovid Kirjelduse lahtrisse.",
+        question2: "Kui kiiresti saan vastuse?",
+        answer2: "Tööpäeviti tavaliselt tunni jooksul. Kui päring saadetakse nädalavahetusel, vastame esimesel tööpäeval."
+      }
     },
     galerii: {
       title: "Galerii",
@@ -155,14 +161,20 @@ export const translations = {
       subtitle: "Request a quote!",
       note: "We respond within an hour on weekdays.",
       fields: {
-        name: "Name",
-        email: "Email",
+        from_name: "Name",
+        from_email: "Email",
         message: "Describe your transport",
       },
-      submit: "Send",
+      cta: "Send",
       sending: "Sending...",
       success: "Quote sent! ✅",
       error: "Something went wrong. Please try again.",
+      faq: {
+        question1: "Can I add special requirements?",
+        answer1: "Yes! Add all special requirements in the Description field.",
+        question2: "How quickly will I get a response?",
+        answer2: "Usually within an hour on weekdays. If the request is sent on the weekend, we will respond on the first working day."
+      }
     },
     galerii: {
       title: "Gallery",
@@ -245,14 +257,20 @@ export const translations = {
       subtitle: "Pyydä tarjousta!",
       note: "Vastaamme arkisin tunnin kuluessa.",
       fields: {
-        name: "Nimi",
-        email: "Sähköposti",
+        from_name: "Nimi",
+        from_email: "Sähköposti",
         message: "Kuvaile kuljetustasi",
       },
-      submit: "Lähetä",
+      cta: "Lähetä",
       sending: "Lähetetään...",
       success: "Tarjous lähetetty! ✅",
       error: "Jotain meni pieleen. Yritä uudelleen.",
+      faq: {
+        question1: "Voinko lisätä erityisvaatimuksia?",
+        answer1: "Kyllä! Lisää kaikki erityisvaatimukset Kuvaus-kenttään.",
+        question2: "Kuinka nopeasti saan vastauksen?",
+        answer2: "Arkisin yleensä tunnin kuluessa. Jos pyyntö lähetetään viikonloppuna, vastaamme ensimmäisenä työpäivänä."
+      }
     },
     galerii: {
       title: "Galleria",
@@ -335,14 +353,20 @@ export const translations = {
       subtitle: "Запросите предложение!",
       note: "Мы отвечаем в течение часа по будням.",
       fields: {
-        name: "Имя",
-        email: "Электронная почта",
+        from_name: "Имя",
+        from_email: "Электронная почта",
         message: "Опишите перевозку",
       },
-      submit: "Отправить",
+      cta: "Отправить",
       sending: "Отправка...",
       success: "Предложение отправлено! ✅",
       error: "Что-то пошло не так. Попробуйте снова.",
+      faq: {
+        question1: "Могу ли я добавить особые требования?",
+        answer1: "Да! Добавьте все особые требования в поле Описание.",
+        question2: "Как быстро я получу ответ?",
+        answer2: "Обычно в течение часа в рабочие дни. Если запрос отправлен в выходные, мы ответим в первый рабочий день."
+      }
     },
     galerii: {
       title: "Галерея",
