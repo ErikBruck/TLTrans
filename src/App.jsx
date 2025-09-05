@@ -10,7 +10,9 @@ import Galerii from "./pages/Galerii";
 import Meist from "./pages/Meist";
 
 import { LanguageProvider } from "./contexts/LanguageContext.jsx";
+import ScrollToTop from "./components/ScrollToTop.jsx"; // <-- Import ScrollToTop
 
+// Wrap your Routes in a component that handles scroll
 const AppRoutes = () => {
   const location = useLocation();
 
@@ -32,6 +34,8 @@ const App = () => {
   return (
     <LanguageProvider>
       <Router>
+        {/* ScrollToTop ensures all routes start at top on navigation */}
+        <ScrollToTop />
         <Layout>
           <AppRoutes />
         </Layout>
