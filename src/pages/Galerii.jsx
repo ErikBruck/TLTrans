@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ChevronLeft, ChevronRight, X, Camera } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext.jsx";
 import { translations } from "../constants/translations.js";
 
@@ -21,35 +21,25 @@ const Galerii = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const prevSlide = () => {
-    setCurrentIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
+    setCurrentIndex(prev => (prev === 0 ? images.length - 1 : prev - 1));
   };
 
   const nextSlide = () => {
-    setCurrentIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
+    setCurrentIndex(prev => (prev === images.length - 1 ? 0 : prev + 1));
   };
 
-  const openModal = (index) => {
+  const openModal = index => {
     setCurrentIndex(index);
     setIsModalOpen(true);
   };
 
-  const closeModal = () => {
-    setIsModalOpen(false);
-  };
+  const closeModal = () => setIsModalOpen(false);
 
   return (
-    <div className="bg-gray-50 text-gray-900 px-4 sm:px-6 py-8">
-      {/* Header */}
-      <div className="text-center mb-10 animate-slideIn max-w-4xl mx-auto flex flex-col items-center">
-        <Camera className="text-red-600 w-12 h-12 mb-3" />
-        <h1 className="text-5xl lg:text-6xl font-bold mb-3 tracking-tight relative inline-block">
-          {t.title}
-          <span className="block w-16 h-1 bg-red-600 mx-auto mt-3"></span>
-        </h1>
-      </div>
-
+    <div className="bg-gray-50 text-gray-900 px-4 sm:px-6 pb-2"> {/* minimal bottom padding */}
+      
       {/* Main Carousel */}
-      <div className="max-w-6xl mx-auto flex flex-col items-center">
+      <div className="max-w-6xl mx-auto flex flex-col items-center -mt-2"> {/* moved carousel slightly up */}
         <div className="relative w-full h-[400px] md:h-[600px] overflow-hidden rounded-lg shadow-lg border border-gray-200 bg-white cursor-pointer group">
           <img
             src={images[currentIndex]}
@@ -61,31 +51,31 @@ const Galerii = () => {
           {/* Navigation buttons */}
           <button
             onClick={prevSlide}
-            className="absolute top-1/2 left-4 transform -translate-y-1/2 bg-white/90 hover:bg-white text-gray-700 p-3 rounded-full shadow-md transition-all duration-200 hover:scale-105"
+            className="absolute top-1/2 left-2 transform -translate-y-1/2 bg-white/90 hover:bg-white text-gray-700 p-2 rounded-full shadow-md transition-all duration-200 hover:scale-105"
           >
-            <ChevronLeft className="w-6 h-6" />
+            <ChevronLeft className="w-5 h-5" />
           </button>
           <button
             onClick={nextSlide}
-            className="absolute top-1/2 right-4 transform -translate-y-1/2 bg-white/90 hover:bg-white text-gray-700 p-3 rounded-full shadow-md transition-all duration-200 hover:scale-105"
+            className="absolute top-1/2 right-2 transform -translate-y-1/2 bg-white/90 hover:bg-white text-gray-700 p-2 rounded-full shadow-md transition-all duration-200 hover:scale-105"
           >
-            <ChevronRight className="w-6 h-6" />
+            <ChevronRight className="w-5 h-5" />
           </button>
 
           {/* Image counter */}
-          <div className="absolute top-4 right-4 bg-white/90 text-gray-700 px-3 py-1 rounded-full text-sm font-medium shadow">
+          <div className="absolute top-2 right-2 bg-white/90 text-gray-700 px-2 py-0.5 rounded-full text-xs font-medium shadow">
             {currentIndex + 1} / {images.length}
           </div>
         </div>
 
         {/* Thumbnails */}
-        <div className="mt-6 grid grid-cols-7 gap-3">
+        <div className="mt-2 grid grid-cols-7 gap-2"> {/* reduced vertical spacing */}
           {images.map((image, index) => (
             <img
               key={index}
               src={image}
               alt={`${t.imageAlt} ${index + 1}`}
-              className={`w-full h-32 md:h-40 object-cover cursor-pointer rounded-lg border-2 transition-all duration-200 hover:scale-105 ${
+              className={`w-full h-20 md:h-28 object-cover cursor-pointer rounded-lg border-2 transition-all duration-200 hover:scale-105 ${
                 currentIndex === index
                   ? "border-red-600 shadow-md"
                   : "border-gray-200 hover:border-gray-300"
@@ -104,7 +94,7 @@ const Galerii = () => {
         >
           <div
             className="relative max-w-[90vw] max-h-[90vh]"
-            onClick={(e) => e.stopPropagation()}
+            onClick={e => e.stopPropagation()}
           >
             <img
               src={images[currentIndex]}
