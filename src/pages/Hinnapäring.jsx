@@ -19,7 +19,7 @@ const Hinnaparing = () => {
   const fields = t.fieldsArray || [
     { name: "from_name", type: "text", placeholder: t.fields?.from_name || "Nimi" },
     { name: "from_email", type: "email", placeholder: t.fields?.from_email || "E-post" },
-    { name: "message", type: "textarea", rows: 10, placeholder: t.fields?.message || "Kirjeldage oma vedu" },
+    { name: "message", type: "textarea", rows: 7, placeholder: t.fields?.message || "Kirjeldage oma vedu" },
   ];
 
   const handleChange = (e) => {
@@ -30,11 +30,10 @@ const Hinnaparing = () => {
     e.preventDefault();
     setStatus("sending");
 
-    // Template parameters for EmailJS
     const templateParams = {
       from_name: formData.from_name,
       message: formData.message,
-      reply_to: formData.from_email, // crucial for Reply-To header
+      reply_to: formData.from_email,
     };
 
     emailjs
@@ -44,14 +43,12 @@ const Hinnaparing = () => {
         templateParams,
         import.meta.env.VITE_EMAILJS_PUBLIC_KEY
       )
-      .then(
-        () => {
-          setStatus("success");
-          setFormData({ from_name: "", from_email: "", message: "" });
-          confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
-          setTimeout(() => setStatus(""), 3000);
-        }
-      )
+      .then(() => {
+        setStatus("success");
+        setFormData({ from_name: "", from_email: "", message: "" });
+        confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+        setTimeout(() => setStatus(""), 3000);
+      })
       .catch((error) => {
         console.error("EmailJS error:", error);
         setStatus("error");
@@ -60,33 +57,33 @@ const Hinnaparing = () => {
   };
 
   return (
-    <div className="bg-gray-50 text-gray-900 flex flex-col items-center px-6 py-12">
-      <div className="w-full max-w-3xl p-6 sm:p-8 border border-gray-300 rounded-lg shadow-sm relative">
+    <div className="bg-gray-50 text-gray-900 flex flex-col items-center px-6 py-0">
+      <div className="w-full max-w-3xl p-4 sm:p-6 border-4 border-black rounded-lg shadow-sm relative">
         {/* Sending overlay */}
         {status === "sending" && (
           <div className="absolute inset-0 bg-white bg-opacity-70 flex items-center justify-center z-10 rounded-lg">
-            <div className="text-red-600 font-semibold text-lg animate-pulse">Saadame...</div>
+            <div className="text-red-600 font-semibold text-lg animate-pulse">{t.sending || "Saadame..."}</div>
           </div>
         )}
 
         {/* Header */}
-        <div className="text-center mb-8 animate-slideIn">
-          <div className="flex justify-center mb-4">
+        <div className="text-center mb-4 animate-slideIn">
+          <div className="flex justify-center mb-2">
             <Clipboard className="w-12 h-12 text-red-600" />
           </div>
-          <h1 className="text-5xl lg:text-6xl font-bold mb-6 tracking-tight text-gray-900 relative inline-block">
+          <h1 className="text-5xl lg:text-6xl font-bold mb-4 tracking-tight text-gray-900 relative inline-block">
             {t.title || "Hinnapäring"}
-            <span className="block w-16 h-1 bg-red-600 mx-auto mt-6"></span>
+            <span className="block w-16 h-1 bg-red-600 mx-auto mt-4"></span>
           </h1>
           <p className="text-base sm:text-lg lg:text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
             {t.subtitle || "Küsi pakkumist!"}
           </p>
-          <p className="mt-2 text-gray-600 text-sm">{t.note || "Tööpäeviti vastame tunni aja jooksul."}</p>
+          <p className="mt-1 text-gray-600 text-sm">{t.note || "Tööpäeviti vastame tunni aja jooksul."}</p>
         </div>
 
         {/* Form */}
-        <div className="w-full bg-gray-50 border-4 border-red-600 p-6 sm:p-8 animate-slideIn shadow-sm">
-          <form className="space-y-6 relative" onSubmit={handleSubmit}>
+        <div className="w-full bg-gray-50 border-4 border-red-600 rounded-lg p-4 sm:p-6 animate-slideIn shadow-sm">
+          <form className="space-y-4 relative" onSubmit={handleSubmit}>
             {fields.map((field, index) =>
               field.type === "textarea" ? (
                 <textarea
@@ -131,6 +128,27 @@ const Hinnaparing = () => {
               {t.error || "Midagi läks valesti. Proovi uuesti."}
             </div>
           )}
+        </div>
+
+        {/* FAQ / collapsible section */}
+        <div className="mt-6 max-w-2xl mx-auto">
+          <details className="mb-2 p-3 bg-gray-50 rounded-lg border border-gray-200">
+            <summary className="font-semibold cursor-pointer">
+              {t.faq?.question1 || "Kas ma saan lisada erisoove?"}
+            </summary>
+            <p className="mt-1 text-gray-700">
+              {t.faq?.answer1 || "Jah! Lisage kõik erisoovid Kirjelduse lahtrisse."}
+            </p>
+          </details>
+
+          <details className="mb-2 p-3 bg-gray-50 rounded-lg border border-gray-200">
+            <summary className="font-semibold cursor-pointer">
+              {t.faq?.question2 || "Kui kiiresti saan vastuse?"}
+            </summary>
+            <p className="mt-1 text-gray-700">
+              {t.faq?.answer2 || "Tööpäeviti tavaliselt tunni jooksul. Kui päring saadetakse nädalavahetusel, vastame esimesel tööpäeval."}
+            </p>
+          </details>
         </div>
       </div>
 

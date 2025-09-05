@@ -9,22 +9,22 @@ const Meist = () => {
   const t = translations[language].meist;
 
   return (
-    <div className="bg-gray-50 text-gray-900 flex flex-col items-center px-4 sm:px-6 py-12">
-      {/* Content Container with sharp edges */}
-      <div className="bg-white p-8 w-full max-w-6xl">
+    <div className="bg-gray-50 text-gray-900 flex flex-col items-center px-4 sm:px-6 pt-4 pb-4">
+      {/* White content box */}
+      <div className="bg-white p-6 w-full max-w-6xl shadow-lg rounded-lg">
         {/* Header Section */}
-        <div className="text-center mb-10 animate-slideIn max-w-4xl mx-auto">
+        <div className="text-center animate-slideIn max-w-4xl mx-auto -mt-4">
           {/* Icon Accent */}
-          <div className="flex justify-center mb-4">
+          <div className="flex justify-center mb-1">
             <Info className="w-12 h-12 text-red-600" />
           </div>
 
-          <h1 className="text-5xl lg:text-6xl font-bold mb-3 tracking-tight relative inline-block">
+          <h1 className="text-5xl lg:text-6xl font-bold mb-1 tracking-tight relative inline-block">
             {t.title}
-            <span className="block w-16 h-1 bg-red-600 mx-auto mt-3"></span>
+            <span className="block w-16 h-1 bg-red-600 mx-auto mt-1"></span>
           </h1>
 
-          <div className="text-lg lg:text-xl text-gray-700 leading-relaxed space-y-6 mt-6">
+          <div className="text-lg lg:text-xl text-gray-700 leading-relaxed space-y-3 mt-3">
             {t.paragraphs.map((para, index) => (
               <p key={index}>{para}</p>
             ))}
@@ -32,7 +32,7 @@ const Meist = () => {
         </div>
 
         {/* Image Section */}
-        <div className="animate-fadeIn max-w-4xl mx-auto w-full">
+        <div className="animate-fadeIn max-w-4xl mx-auto w-full mt-6">
           <div className="relative overflow-hidden rounded-lg">
             <img
               src={truckImg}
@@ -43,7 +43,7 @@ const Meist = () => {
           </div>
 
           {/* Caption */}
-          <p className="text-center text-sm text-gray-600 mt-4 italic">
+          <p className="text-center text-sm text-gray-600 mt-3 italic">
             {t.caption}
           </p>
         </div>
