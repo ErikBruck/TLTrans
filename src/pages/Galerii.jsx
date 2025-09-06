@@ -5,18 +5,19 @@ import { translations } from "../constants/translations.js";
 
 // Import images
 import img1 from "../assets/galerii/rekkapilt1.jpg";
-import img2 from "../assets/galerii/rekkapilt2.jpg";
-import img3 from "../assets/galerii/rekkapilt3.jpg";
-import img4 from "../assets/galerii/rekkapilt4.jpg";
-import img5 from "../assets/galerii/rekkapilt5.jpg";
-import img6 from "../assets/galerii/rekkapilt6.jpg";
-import img7 from "../assets/galerii/rekkapilt7.jpg";
+import img2 from "../assets/galerii/rekkapilt2.jpeg";
+import img3 from "../assets/galerii/rekkapilt4.jpg";
+import img4 from "../assets/galerii/rekkapilt6.jpg";
+import img5 from "../assets/galerii/rekkapilt7.jpg";
+import img6 from "../assets/galerii/rekkapilt10.jpeg";
+import img7 from "../assets/galerii/rekkapilt11.jpeg";
+
 
 const Galerii = () => {
   const { language } = useLanguage();
   const t = translations[language].galerii;
 
-  const images = [img6, img2, img3, img4, img5, img1, img7];
+  const images = [img2, img4, img3, img6, img5, img1, img7];
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
