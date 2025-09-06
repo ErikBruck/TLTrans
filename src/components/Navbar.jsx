@@ -49,14 +49,13 @@ const Navbar = () => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Map translations to original hrefs to preserve order
   const navItems = translations[language].nav.map((label, idx) => ({
     label,
     href: originalNavItems[idx].href,
   }));
 
   return (
-    <nav className="sticky top-0 z-50 py-5 bg-black shadow-md">
+    <nav className="sticky top-0 z-50 py-5 bg-black shadow-md font-montserrat antialiased">
       <div className="container px-0 mx-auto flex justify-between items-center text-base">
         {/* Logo */}
         <Link
@@ -67,18 +66,25 @@ const Navbar = () => {
         </Link>
 
         {/* Desktop nav */}
-        <ul className="hidden lg:flex ml-14 space-x-8 items-center">
-          {navItems.map((item, index) => (
-            <li key={index}>
-              <Link
-                to={item.href}
-                className={`inline-block text-lg font-light italic transform transition duration-200 hover:scale-105 active:scale-95
-                  ${currentPath === item.href ? "text-red-600 border-b-2 border-red-600" : "text-white hover:text-red-700"}`}
-              >
-                {item.label}
-              </Link>
-            </li>
-          ))}
+        <ul className="hidden lg:flex ml-14 space-x-8 items-center relative">
+          {navItems.map((item, index) => {
+            const isActive = currentPath === item.href;
+            return (
+              <li key={index} className="relative group">
+                <Link
+                  to={item.href}
+                  className={`inline-block text-lg font-light italic antialiased tracking-wide transform transition duration-200 hover:scale-105 active:scale-95 text-white`}
+                >
+                  {item.label}
+                </Link>
+                {/* Modern thin accent bar */}
+                <span
+                  className={`absolute left-0 bottom-0 h-0.5 bg-red-600 rounded-full transition-all duration-300 ease-out
+                    ${isActive ? "w-full" : "w-0 group-hover:w-full"}`}
+                />
+              </li>
+            );
+          })}
 
           {/* Language dropdown */}
           <li className="relative flex items-center w-7" ref={dropdownRef}>
@@ -104,7 +110,10 @@ const Navbar = () => {
                   <li
                     key={l.code}
                     className="w-7 h-5 overflow-hidden cursor-pointer mb-1 transform transition-transform duration-200 hover:scale-110 last:mb-0"
-                    onClick={() => { changeLanguage(l.code); setDropdownOpen(false); }}
+                    onClick={() => {
+                      changeLanguage(l.code);
+                      setDropdownOpen(false);
+                    }}
                   >
                     <img src={l.img} alt={l.alt} className="w-full h-full object-cover" />
                   </li>
@@ -116,7 +125,10 @@ const Navbar = () => {
 
         {/* Mobile hamburger */}
         <div className="lg:hidden flex items-center">
-          <button onClick={toggleNavbar} className="text-white">
+          <button
+            onClick={toggleNavbar}
+            className="text-white p-2 rounded-md shadow-md hover:shadow-lg transition-all duration-200"
+          >
             {mobileDrawerOpen ? <X size={28} /> : <Menu size={28} />}
           </button>
         </div>
@@ -134,8 +146,7 @@ const Navbar = () => {
                   <Link
                     to={item.href}
                     onClick={() => setMobileDrawerOpen(false)}
-                    className={`inline-block text-2xl font-light italic transform transition duration-200 hover:scale-105 active:scale-95
-                      ${currentPath === item.href ? "text-red-600 border-b-2 border-red-600" : "text-white hover:text-red-700"}`}
+                    className={`inline-block text-2xl font-light italic antialiased tracking-wide transform transition duration-200 hover:scale-105 active:scale-95 text-white`}
                   >
                     {item.label}
                   </Link>
@@ -164,6 +175,8 @@ const Navbar = () => {
       {/* Slide-down animation */}
       <style>
         {`
+          @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&display=swap');
+
           @keyframes slideDown {
             0% { transform: scaleY(0); opacity: 0; }
             100% { transform: scaleY(1); opacity: 1; }
