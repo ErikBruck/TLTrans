@@ -2,6 +2,19 @@ import React from "react";
 import { FaFacebookF, FaInstagram, FaPhone, FaEnvelope } from "react-icons/fa";
 
 const Footer = ({ className }) => {
+  const handleEmailClick = (e) => {
+    e.preventDefault();
+    const gmailUrl = "https://mail.google.com/mail/?view=cm&to=info@tl-trans.ee";
+    const mailtoUrl = "mailto:info@tl-trans.ee";
+
+    // Try opening Gmail
+    const newWindow = window.open(gmailUrl, "_blank");
+    if (!newWindow || newWindow.closed || typeof newWindow.closed === "undefined") {
+      // Popup blocked or failed, fallback to mailto
+      window.location.href = mailtoUrl;
+    }
+  };
+
   return (
     <footer className={`bg-black text-center py-7 space-y-4 w-full ${className}`}>
       <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 text-white/90 text-xs sm:text-sm font-light tracking-widest uppercase px-4">
@@ -16,7 +29,8 @@ const Footer = ({ className }) => {
         <p className="truncate">© {new Date().getFullYear()} TL-Trans OÜ</p>
 
         <a
-          href="mailto:info@tltrans.ee"
+          href="mailto:info@tl-trans.ee"
+          onClick={handleEmailClick}
           className="flex items-center gap-2 hover:text-blue-400 transform transition-transform duration-200 hover:scale-110"
         >
           <FaEnvelope />

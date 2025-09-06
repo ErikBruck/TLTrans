@@ -22,6 +22,17 @@ const Kontakt = () => {
     "Электронная почта": <Mail className="text-blue-500 w-10 h-10" />,
   };
 
+  const handleEmailClick = (e, email) => {
+    e.preventDefault();
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&to=${email}`;
+    const mailtoUrl = `mailto:${email}`;
+
+    const newWindow = window.open(gmailUrl, "_blank");
+    if (!newWindow || newWindow.closed || typeof newWindow.closed === "undefined") {
+      window.location.href = mailtoUrl;
+    }
+  };
+
   return (
     <div className="bg-gray-50 text-gray-900 flex flex-col items-center px-4 sm:px-6 py-4">
       {/* Header */}
@@ -70,14 +81,23 @@ const Kontakt = () => {
               </>
             ) : (
               <>
-                <a
-                  href={contact.link}
-                  className={`text-gray-700 mt-2 transition-all duration-300 hover:scale-110 ${
-                    contact.title.includes("post") || contact.title.includes("mail") || contact.title.includes("Email") || contact.title.includes("почта") ? "hover:text-blue-500" : "hover:text-red-500"
-                  }`}
-                >
-                  {contact.content}
-                </a>
+                {contact.title.includes("post") || contact.title.includes("mail") || contact.title.includes("Email") || contact.title.includes("почта") ? (
+                  <a
+                    href={contact.link}
+                    onClick={(e) => handleEmailClick(e, contact.content)}
+                    className="text-gray-700 mt-2 transition-all duration-300 hover:text-blue-500 hover:scale-110"
+                  >
+                    {contact.content}
+                  </a>
+                ) : (
+                  <a
+                    href={contact.link}
+                    className="text-gray-700 mt-2 transition-all duration-300 hover:text-red-500 hover:scale-110"
+                  >
+                    {contact.content}
+                  </a>
+                )}
+
                 {contact.extraText && (
                   <p className="text-gray-500 text-sm mt-3 italic">{contact.extraText}</p>
                 )}
