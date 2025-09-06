@@ -63,7 +63,7 @@ const Teenused = () => {
         </h3>
         <button
           onClick={() => navigate("/hinnaparing")}
-          className="bg-red-600 hover:bg-red-500 text-white px-8 py-3 font-semibold text-lg transition-all duration-300"
+          className="btn-animate bg-red-600 hover:bg-red-500 text-white px-8 py-3 font-semibold text-lg rounded-lg"
         >
           {t.ctaButton}
         </button>
@@ -88,6 +88,23 @@ const Teenused = () => {
           }
           .animate-bounce-subtle {
             animation: bounce-subtle 2s infinite;
+          }
+
+          /* Pop bounce like Home page */
+          @keyframes buttonBounce {
+            0%   { transform: scale(1); }
+            40%  { transform: scale(1.12); }
+            60%  { transform: scale(1.08); }
+            80%  { transform: scale(1.1); }
+            100% { transform: scale(1.1); }
+          }
+
+          .btn-animate {
+            transition: transform 0.2s ease;
+          }
+
+          .btn-animate:hover {
+            animation: buttonBounce 0.3s ease forwards;
           }
         `}
       </style>
