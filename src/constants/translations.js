@@ -1,6 +1,13 @@
 export const translations = {
   et: {
     nav: ["Avaleht", "Teenused", "Hinnapäring", "Kontakt", "Meist", "Galerii"],
+    topbar: [
+      "🚚 10+ aastat professionaalset veoteenust",
+      "⏱ Õigeaegne ja usaldusväärne kohaletoimetamine",
+      "⚡ Kiired ja turvalised lahendused igale kliendile",
+      "🌍 Rahvusvaheline kaubavedu",
+      "📦 Tent-, platvorm- ja erivedu"
+    ],
     home: {
       titlePart1: "A tradition of",
       titlePart2: "trust",
@@ -97,6 +104,13 @@ export const translations = {
 
   en: {
     nav: ["Home", "Services", "Quote Request", "Contact", "About Us", "Gallery"],
+    topbar: [
+      "🚚 10+ years of professional transport services",
+      "⏱ On-time and reliable delivery",
+      "⚡ Fast and secure solutions for every client",
+      "🌍 International freight transport",
+      "📦 Tent, platform and special transport"
+    ],
     home: {
       titlePart1: "A tradition of",
       titlePart2: "trust",
@@ -193,6 +207,13 @@ export const translations = {
 
   fi: {
     nav: ["Etusivu", "Palvelut", "Tarjouspyyntö", "Yhteystiedot", "Meistä", "Galleria"],
+    topbar: [
+      "🚚 Yli 10 vuoden kokemus kuljetuspalveluista",
+      "⏱ Ajoissa ja luotettavasti perille",
+      "⚡ Nopeat ja turvalliset ratkaisut jokaiselle asiakkaalle",
+      "🌍 Kansainväliset kuljetukset",
+      "📦 Teltta-, lava- ja erikoiskuljetukset"
+    ],
     home: {
       titlePart1: "A tradition of",
       titlePart2: "trust",
@@ -289,6 +310,13 @@ export const translations = {
 
   ru: {
     nav: ["Главная", "Услуги", "Запрос цены", "Контакты", "О нас", "Галерея"],
+    topbar: [
+      "🚚 Более 10 лет профессиональных перевозок",
+      "⏱ Доставка вовремя и надежно",
+      "⚡ Быстрые и безопасные решения для каждого клиента",
+      "🌍 Международные грузоперевозки",
+      "📦 Тенты, платформы и спецперевозки"
+    ],
     home: {
       titlePart1: "A tradition of",
       titlePart2: "trust",

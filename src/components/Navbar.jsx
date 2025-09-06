@@ -54,125 +54,140 @@ const Navbar = () => {
     href: originalNavItems[idx].href,
   }));
 
+  const topbarItems = translations[language].topbar;
+
   return (
-    <nav className="sticky top-0 z-50 py-5 bg-black shadow-md font-montserrat antialiased">
-      <div className="container px-0 mx-auto flex justify-between items-center text-base">
-        {/* Logo */}
-        <Link
-          to="/"
-          className="flex items-center flex-shrink-0 transform transition-transform duration-300 hover:scale-105 active:scale-95 hover:drop-shadow-lg"
-        >
-          <img className="h-16 w-auto mr-8" src={logo} alt="logo" />
-        </Link>
-
-        {/* Desktop nav */}
-        <ul className="hidden lg:flex ml-14 space-x-8 items-center relative">
-          {navItems.map((item, index) => {
-            const isActive = currentPath === item.href;
-            return (
-              <li key={index} className="relative group">
-                <Link
-                  to={item.href}
-                  className={`inline-block text-lg font-light italic antialiased tracking-wide transform transition duration-200 hover:scale-105 active:scale-95 text-white`}
-                >
-                  {item.label}
-                </Link>
-                {/* Modern thin accent bar */}
-                <span
-                  className={`absolute left-0 bottom-0 h-0.5 bg-red-600 rounded-full transition-all duration-300 ease-out
-                    ${isActive ? "w-full" : "w-0 group-hover:w-full"}`}
-                />
-              </li>
-            );
-          })}
-
-          {/* Language dropdown */}
-          <li className="relative flex items-center w-7" ref={dropdownRef}>
-            {!dropdownOpen ? (
-              <button
-                onClick={() => setDropdownOpen(true)}
-                className="flex items-center focus:outline-none w-full"
-              >
-                <div className="w-7 h-5 overflow-hidden transform transition-transform duration-200 hover:scale-110">
-                  <img
-                    src={languagesData.find((l) => l.code === language).img}
-                    alt={languagesData.find((l) => l.code === language).alt}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              </button>
-            ) : (
-              <ul
-                className="absolute left-1/2 -translate-x-1/2 mt-2 flex flex-col items-center py-1 z-50 origin-top animate-slideDown"
-                style={{ width: "28px" }}
-              >
-                {languagesData.map((l) => (
-                  <li
-                    key={l.code}
-                    className="w-7 h-5 overflow-hidden cursor-pointer mb-1 transform transition-transform duration-200 hover:scale-110 last:mb-0"
-                    onClick={() => {
-                      changeLanguage(l.code);
-                      setDropdownOpen(false);
-                    }}
-                  >
-                    <img src={l.img} alt={l.alt} className="w-full h-full object-cover" />
-                  </li>
-                ))}
-              </ul>
-            )}
-          </li>
-        </ul>
-
-        {/* Mobile hamburger */}
-        <div className="lg:hidden flex items-center">
-          <button
-            onClick={toggleNavbar}
-            className="text-white p-2 rounded-md shadow-md hover:shadow-lg transition-all duration-200"
-          >
-            {mobileDrawerOpen ? <X size={28} /> : <Menu size={28} />}
-          </button>
+    <nav className="sticky top-0 z-50 antialiased">
+      {/* Dark red top bar with scrolling text */}
+      <div className="bg-black h-10 overflow-hidden flex items-center">
+        <div className="whitespace-nowrap animate-scrollText text-white font-light text-sm">
+          {topbarItems.concat(topbarItems).map((text, idx) => (
+            <span key={idx} className="mr-16">
+              {text}
+            </span>
+          ))}
         </div>
+      </div>
 
-        {/* Mobile drawer */}
-        {mobileDrawerOpen && (
-          <div
-            ref={drawerRef}
-            onClick={handleDrawerClick}
-            className="fixed inset-0 z-40 bg-black/80 flex flex-col items-center justify-center lg:hidden"
+      {/* Main navbar (slightly less tall) */}
+      <div className="py-3 bg-black shadow-md font-montserrat">
+        <div className="container px-0 mx-auto flex justify-between items-center text-base">
+          {/* Logo */}
+          <Link
+            to="/"
+            className="flex items-center flex-shrink-0 transform transition-transform duration-300 hover:scale-105 active:scale-95 hover:drop-shadow-lg"
           >
-            <ul className="space-y-6 text-center">
-              {navItems.map((item, index) => (
-                <li key={index}>
+            <img className="h-16 w-auto mr-8" src={logo} alt="logo" />
+          </Link>
+
+          {/* Desktop nav */}
+          <ul className="hidden lg:flex ml-14 space-x-8 items-center relative">
+            {navItems.map((item, index) => {
+              const isActive = currentPath === item.href;
+              return (
+                <li key={index} className="relative group">
                   <Link
                     to={item.href}
-                    onClick={() => setMobileDrawerOpen(false)}
-                    className={`inline-block text-2xl font-light italic antialiased tracking-wide transform transition duration-200 hover:scale-105 active:scale-95 text-white`}
+                    className={`inline-block text-lg font-light italic antialiased tracking-wide transform transition duration-200 hover:scale-105 active:scale-95 text-white`}
                   >
                     {item.label}
                   </Link>
+                  <span
+                    className={`absolute left-0 bottom-0 h-0.5 bg-red-600 rounded-full transition-all duration-300 ease-out
+                      ${isActive ? "w-full" : "w-0 group-hover:w-full"}`}
+                  />
                 </li>
-              ))}
+              );
+            })}
 
-              {/* Mobile flags */}
-              <li className="flex space-x-2 justify-center mt-4">
-                {languagesData.map((l) => (
-                  <div
-                    key={l.code}
-                    className={`w-7 h-5 overflow-hidden cursor-pointer transform transition-transform duration-200 hover:scale-110 ${
-                      language === l.code ? "ring-2 ring-red-500" : ""
-                    }`}
-                    onClick={() => changeLanguage(l.code)}
-                  >
-                    <img src={l.img} alt={l.alt} className="w-full h-full object-cover" />
+            {/* Language dropdown */}
+            <li className="relative flex items-center w-7" ref={dropdownRef}>
+              {!dropdownOpen ? (
+                <button
+                  onClick={() => setDropdownOpen(true)}
+                  className="flex items-center focus:outline-none w-full"
+                >
+                  <div className="w-7 h-5 overflow-hidden transform transition-transform duration-200 hover:scale-110">
+                    <img
+                      src={languagesData.find((l) => l.code === language).img}
+                      alt={languagesData.find((l) => l.code === language).alt}
+                      className="w-full h-full object-cover"
+                    />
                   </div>
-                ))}
-              </li>
-            </ul>
+                </button>
+              ) : (
+                <ul
+                  className="absolute left-1/2 -translate-x-1/2 mt-2 flex flex-col items-center py-1 z-50 origin-top animate-slideDown"
+                  style={{ width: "28px" }}
+                >
+                  {languagesData.map((l) => (
+                    <li
+                      key={l.code}
+                      className="w-7 h-5 overflow-hidden cursor-pointer mb-1 transform transition-transform duration-200 hover:scale-110 last:mb-0"
+                      onClick={() => {
+                        changeLanguage(l.code);
+                        setDropdownOpen(false);
+                      }}
+                    >
+                      <img src={l.img} alt={l.alt} className="w-full h-full object-cover" />
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          </ul>
+
+          {/* Mobile hamburger */}
+          <div className="lg:hidden flex items-center">
+            <button
+              onClick={toggleNavbar}
+              className="text-white p-2 rounded-md shadow-md hover:shadow-lg transition-all duration-200"
+            >
+              {mobileDrawerOpen ? <X size={28} /> : <Menu size={28} />}
+            </button>
           </div>
-        )}
+
+          {/* Mobile drawer */}
+          {mobileDrawerOpen && (
+            <div
+              ref={drawerRef}
+              onClick={handleDrawerClick}
+              className="fixed inset-0 z-40 bg-black/80 flex flex-col items-center justify-center lg:hidden"
+            >
+              <ul className="space-y-6 text-center">
+                {navItems.map((item, index) => (
+                  <li key={index}>
+                    <Link
+                      to={item.href}
+                      onClick={() => setMobileDrawerOpen(false)}
+                      className={`inline-block text-2xl font-light italic antialiased tracking-wide transform transition duration-200 hover:scale-105 active:scale-95 text-white`}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+
+                {/* Mobile flags */}
+                <li className="flex space-x-2 justify-center mt-4">
+                  {languagesData.map((l) => (
+                    <div
+                      key={l.code}
+                      className={`w-7 h-5 overflow-hidden cursor-pointer transform transition-transform duration-200 hover:scale-110 ${
+                        language === l.code ? "ring-2 ring-red-500" : ""
+                      }`}
+                      onClick={() => changeLanguage(l.code)}
+                    >
+                      <img src={l.img} alt={l.alt} className="w-full h-full object-cover" />
+                    </div>
+                  ))}
+                </li>
+              </ul>
+            </div>
+          )}
+        </div>
       </div>
 
-      {/* Slide-down animation */}
+      {/* Animations */}
       <style>
         {`
           @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&display=swap');
@@ -184,6 +199,14 @@ const Navbar = () => {
           .animate-slideDown {
             animation: slideDown 0.25s ease-out forwards;
             transform-origin: top;
+          }
+
+          @keyframes scrollText {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+          }
+          .animate-scrollText {
+            animation: scrollText 36s linear infinite; /* 20% slower */
           }
         `}
       </style>
