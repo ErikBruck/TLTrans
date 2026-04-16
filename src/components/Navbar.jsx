@@ -77,7 +77,7 @@ const Navbar = () => {
             to="/"
             className="flex items-center flex-shrink-0 transform transition-transform duration-300 hover:scale-105 active:scale-95 hover:drop-shadow-lg"
           >
-            <img className="h-16 w-auto mr-8" src={logo} alt="logo" />
+            <img className="h-10 sm:h-12 lg:h-16 w-auto mr-3 sm:mr-8" src={logo} alt="logo" />
           </Link>
 
           {/* Desktop nav */}

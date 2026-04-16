@@ -11,13 +11,14 @@ import img4 from "../assets/galerii/rekkapilt6.jpg";
 import img5 from "../assets/galerii/rekkapilt7.jpg";
 import img6 from "../assets/galerii/rekkapilt10.jpeg";
 import img7 from "../assets/galerii/rekkapilt11.jpeg";
+import img8 from "../assets/galerii/rekkapilt12.jpg";
 
 
 const Galerii = () => {
   const { language } = useLanguage();
   const t = translations[language].galerii;
 
-  const images = [img2, img4, img3, img6, img5, img1, img7];
+  const images = [img2, img4, img3, img6, img5, img1, img7, img8];
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
