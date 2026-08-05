@@ -22,10 +22,11 @@ const languagesData = [
 
 const Navbar = () => {
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [languageMenuOpen, setLanguageMenuOpen] = useState(false);
 
-  const dropdownRef = useRef();
   const drawerRef = useRef();
+  const languageDesktopRef = useRef();
+  const languageMobileRef = useRef();
   const location = useLocation();
   const currentPath = location.pathname;
 
@@ -40,13 +41,21 @@ const Navbar = () => {
   };
 
   useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-        setDropdownOpen(false);
-      }
+    const handleOutsideClick = (event) => {
+      const insideDesktop = languageDesktopRef.current?.contains(event.target);
+      const insideMobile = languageMobileRef.current?.contains(event.target);
+      if (!insideDesktop && !insideMobile) setLanguageMenuOpen(false);
     };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    const handleEscape = (event) => {
+      if (event.key === "Escape") setLanguageMenuOpen(false);
+    };
+
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleEscape);
+    };
   }, []);
 
   const navItems = translations[language].nav.map((label, idx) => ({
@@ -81,58 +90,69 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop nav */}
-          <ul className="hidden lg:flex ml-14 space-x-8 items-center relative">
+          <ul
+            className="hidden lg:flex ml-12 items-center gap-7"
+            aria-label="Page navigation"
+          >
             {navItems.map((item, index) => {
               const isActive = currentPath === item.href;
               return (
-                <li key={index} className="relative group">
+                <li key={index}>
                   <Link
                     to={item.href}
-                    className={`inline-block text-lg font-light italic antialiased tracking-wide transform transition duration-200 hover:scale-105 active:scale-95 text-white`}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`inline-flex min-h-10 items-center px-0.5 text-lg font-normal italic antialiased tracking-wide transition-colors duration-200 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-4 focus-visible:ring-offset-black ${
+                      isActive
+                        ? "bg-gradient-to-r from-red-700 to-red-500 bg-clip-text text-transparent drop-shadow-[0_0_10px_rgba(220,38,38,0.35)]"
+                        : "text-white/60 hover:text-white"
+                    }`}
                   >
                     {item.label}
                   </Link>
-                  <span
-                    className={`absolute left-0 bottom-0 h-0.5 bg-red-600 rounded-full transition-all duration-300 ease-out
-                      ${isActive ? "w-full" : "w-0 group-hover:w-full"}`}
-                  />
                 </li>
               );
             })}
 
-            {/* Language dropdown */}
-            <li className="relative flex items-center w-7" ref={dropdownRef}>
-              {!dropdownOpen ? (
-                <button
-                  onClick={() => setDropdownOpen(true)}
-                  className="flex items-center focus:outline-none w-full"
-                >
-                  <div className="w-7 h-5 overflow-hidden transform transition-transform duration-200 hover:scale-110">
-                    <img
-                      src={languagesData.find((l) => l.code === language).img}
-                      alt={languagesData.find((l) => l.code === language).alt}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                </button>
-              ) : (
-                <ul
-                  className="absolute left-1/2 -translate-x-1/2 mt-2 flex flex-col items-center py-1 z-50 origin-top animate-slideDown"
-                  style={{ width: "28px" }}
-                >
+            {/* Language selector */}
+            <li className="relative ml-2 border-l border-white/10 pl-4" ref={languageDesktopRef}>
+              <button
+                type="button"
+                onClick={() => setLanguageMenuOpen((open) => !open)}
+                aria-label={`Selected language: ${languagesData.find((l) => l.code === language).alt}`}
+                aria-haspopup="menu"
+                aria-expanded={languageMenuOpen}
+                className="flex items-center gap-2 py-1 text-xs uppercase tracking-wider text-white/65 transition-colors duration-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+              >
+                <span className="h-5 w-7 overflow-hidden">
+                  <img src={languagesData.find((l) => l.code === language).img} alt="" className="h-full w-full object-cover" />
+                </span>
+                <span>{language}</span>
+                <span aria-hidden="true" className={`text-red-500 transition-transform duration-200 ${languageMenuOpen ? "rotate-180" : ""}`}>⌄</span>
+              </button>
+              {languageMenuOpen && (
+                <div role="menu" aria-label="Choose language" className="absolute right-0 top-full z-50 mt-3 w-40 border-l-2 border-red-500/80 bg-black/95 py-1 shadow-2xl shadow-black/50 animate-slideDown">
                   {languagesData.map((l) => (
-                    <li
+                    <button
                       key={l.code}
-                      className="w-7 h-5 overflow-hidden cursor-pointer mb-1 transform transition-transform duration-200 hover:scale-110 last:mb-0"
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked={language === l.code}
                       onClick={() => {
                         changeLanguage(l.code);
-                        setDropdownOpen(false);
+                        setLanguageMenuOpen(false);
                       }}
+                      className={`flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-red-500 ${
+                        language === l.code ? "bg-white/10 text-red-400" : "text-white/60 hover:bg-white/5 hover:text-white"
+                      }`}
                     >
-                      <img src={l.img} alt={l.alt} className="w-full h-full object-cover" />
-                    </li>
+                      <span className="h-4 w-6 overflow-hidden">
+                        <img src={l.img} alt="" className="h-full w-full object-cover" />
+                      </span>
+                      <span className="flex-1">{l.alt}</span>
+                      <span className="text-xs uppercase tracking-wider text-white/35">{l.code}</span>
+                    </button>
                   ))}
-                </ul>
+                </div>
               )}
             </li>
           </ul>
@@ -141,7 +161,10 @@ const Navbar = () => {
           <div className="lg:hidden flex items-center">
             <button
               onClick={toggleNavbar}
-              className="text-white p-2 rounded-md shadow-md hover:shadow-lg transition-all duration-200"
+              aria-label={mobileDrawerOpen ? "Close page navigation" : "Open page navigation"}
+              aria-expanded={mobileDrawerOpen}
+              aria-controls="mobile-page-navigation"
+              className="text-white p-2 rounded-md shadow-md hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 transition-colors duration-200"
             >
               {mobileDrawerOpen ? <X size={28} /> : <Menu size={28} />}
             </button>
@@ -154,32 +177,72 @@ const Navbar = () => {
               onClick={handleDrawerClick}
               className="fixed inset-0 z-40 bg-black/80 flex flex-col items-center justify-center lg:hidden"
             >
-              <ul className="space-y-6 text-center">
-                {navItems.map((item, index) => (
-                  <li key={index}>
-                    <Link
-                      to={item.href}
-                      onClick={() => setMobileDrawerOpen(false)}
-                      className={`inline-block text-2xl font-light italic antialiased tracking-wide transform transition duration-200 hover:scale-105 active:scale-95 text-white`}
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
+              <ul
+                id="mobile-page-navigation"
+                className="mx-6 w-full max-w-sm space-y-3 bg-black/65 py-2 text-left backdrop-blur-md"
+                aria-label="Page navigation"
+              >
+                {navItems.map((item, index) => {
+                  const isActive = currentPath === item.href;
+                  return (
+                    <li key={index}>
+                      <Link
+                        to={item.href}
+                        onClick={() => setMobileDrawerOpen(false)}
+                        aria-current={isActive ? "page" : undefined}
+                        className={`relative flex min-h-10 w-full items-center px-2 text-2xl font-normal italic antialiased transition-colors duration-200 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${
+                          isActive
+                            ? "bg-gradient-to-r from-red-700 to-red-500 bg-clip-text text-transparent drop-shadow-[0_0_10px_rgba(220,38,38,0.35)]"
+                            : "text-white/60 hover:text-white"
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  );
+                })}
 
-                {/* Mobile flags */}
-                <li className="flex space-x-2 justify-center mt-4">
-                  {languagesData.map((l) => (
-                    <div
-                      key={l.code}
-                      className={`w-7 h-5 overflow-hidden cursor-pointer transform transition-transform duration-200 hover:scale-110 ${
-                        language === l.code ? "ring-2 ring-red-500" : ""
-                      }`}
-                      onClick={() => changeLanguage(l.code)}
-                    >
-                      <img src={l.img} alt={l.alt} className="w-full h-full object-cover" />
+                {/* Mobile language selector */}
+                <li className="relative mt-2 border-t border-white/10 pt-4" ref={languageMobileRef}>
+                  <button
+                    type="button"
+                    onClick={() => setLanguageMenuOpen((open) => !open)}
+                    aria-label={`Selected language: ${languagesData.find((l) => l.code === language).alt}`}
+                    aria-haspopup="menu"
+                    aria-expanded={languageMenuOpen}
+                    className="mx-auto flex items-center gap-3 py-2 text-sm uppercase tracking-wider text-white/70 transition-colors duration-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                  >
+                    <span className="h-5 w-7 overflow-hidden">
+                      <img src={languagesData.find((l) => l.code === language).img} alt="" className="h-full w-full object-cover" />
+                    </span>
+                    <span>{languagesData.find((l) => l.code === language).alt}</span>
+                    <span aria-hidden="true" className={`text-red-500 transition-transform duration-200 ${languageMenuOpen ? "rotate-180" : ""}`}>⌄</span>
+                  </button>
+                  {languageMenuOpen && (
+                    <div role="menu" aria-label="Choose language" className="mx-auto mt-2 w-full max-w-xs border-l-2 border-red-500/80 bg-black/60 py-1">
+                      {languagesData.map((l) => (
+                        <button
+                          key={l.code}
+                          type="button"
+                          role="menuitemradio"
+                          aria-checked={language === l.code}
+                          onClick={() => {
+                            changeLanguage(l.code);
+                            setLanguageMenuOpen(false);
+                          }}
+                          className={`flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-red-500 ${
+                            language === l.code ? "bg-white/10 text-red-400" : "text-white/60 hover:bg-white/5 hover:text-white"
+                          }`}
+                        >
+                          <span className="h-4 w-6 overflow-hidden">
+                            <img src={l.img} alt="" className="h-full w-full object-cover" />
+                          </span>
+                          <span className="flex-1">{l.alt}</span>
+                          <span className="text-xs uppercase tracking-wider text-white/35">{l.code}</span>
+                        </button>
+                      ))}
                     </div>
-                  ))}
+                  )}
                 </li>
               </ul>
             </div>

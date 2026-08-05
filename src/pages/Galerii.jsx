@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext.jsx";
 import { translations } from "../constants/translations.js";
@@ -21,6 +21,7 @@ const Galerii = () => {
   const images = [img2, img4, img3, img6, img5, img1, img7, img8];
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const thumbnailRefs = useRef([]);
 
   const prevSlide = () => {
     setCurrentIndex(prev => (prev === 0 ? images.length - 1 : prev - 1));
@@ -37,6 +38,31 @@ const Galerii = () => {
 
   const closeModal = () => setIsModalOpen(false);
 
+  useEffect(() => {
+    const handleKeyDown = event => {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        setCurrentIndex(prev => (prev === 0 ? images.length - 1 : prev - 1));
+      }
+
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        setCurrentIndex(prev => (prev === images.length - 1 ? 0 : prev + 1));
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  useEffect(() => {
+    thumbnailRefs.current[currentIndex]?.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest",
+      inline: "nearest",
+    });
+  }, [currentIndex]);
+
   return (
     <div className="bg-gray-50 text-gray-900 px-4 sm:px-6 pb-2"> {/* minimal bottom padding */}
       
@@ -45,7 +71,7 @@ const Galerii = () => {
         <div className="relative w-full h-[400px] md:h-[600px] overflow-hidden rounded-lg shadow-lg border border-gray-200 bg-white cursor-pointer group">
           <img
             src={images[currentIndex]}
-            alt={`${t.imageAlt} ${currentIndex + 1}`}
+            alt={`${t.alt} ${currentIndex + 1}`}
             className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
             onClick={() => openModal(currentIndex)}
           />
@@ -71,19 +97,27 @@ const Galerii = () => {
         </div>
 
         {/* Thumbnails */}
-        <div className="mt-2 grid grid-cols-7 gap-2"> {/* reduced vertical spacing */}
+        <div className="mt-2 flex w-full snap-x snap-mandatory gap-2 overflow-x-auto pb-1 [scrollbar-width:thin] [scrollbar-color:rgb(220_38_38)_transparent]">
           {images.map((image, index) => (
-            <img
+            <button
               key={index}
-              src={image}
-              alt={`${t.imageAlt} ${index + 1}`}
-              className={`w-full h-20 md:h-28 object-cover cursor-pointer rounded-lg border-2 transition-all duration-200 hover:scale-105 ${
+              ref={element => { thumbnailRefs.current[index] = element; }}
+              type="button"
+              aria-label={`Show ${t.alt} ${index + 1}`}
+              aria-current={currentIndex === index ? "true" : undefined}
+              className={`h-20 w-[calc((100%-1.5rem)/4)] shrink-0 snap-start overflow-hidden rounded-lg border-2 transition-all duration-200 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 sm:w-[calc((100%-3.5rem)/8)] md:h-28 ${
                 currentIndex === index
                   ? "border-red-600 shadow-md"
                   : "border-gray-200 hover:border-gray-300"
               }`}
               onClick={() => setCurrentIndex(index)}
-            />
+            >
+              <img
+                src={image}
+                alt={`${t.alt} ${index + 1}`}
+                className="h-full w-full object-cover"
+              />
+            </button>
           ))}
         </div>
       </div>
@@ -100,7 +134,7 @@ const Galerii = () => {
           >
             <img
               src={images[currentIndex]}
-              alt={`${t.imageAlt} ${currentIndex + 1}`}
+              alt={`${t.alt} ${currentIndex + 1}`}
               className="w-auto max-w-full max-h-[90vh] h-auto object-contain rounded-lg"
             />
 
