@@ -81,21 +81,25 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop nav */}
-          <ul className="hidden lg:flex ml-14 space-x-8 items-center relative">
+          <ul
+            className="hidden lg:flex ml-12 items-center gap-7"
+            aria-label="Page navigation"
+          >
             {navItems.map((item, index) => {
               const isActive = currentPath === item.href;
               return (
-                <li key={index} className="relative group">
+                <li key={index}>
                   <Link
                     to={item.href}
-                    className={`inline-block text-lg font-light italic antialiased tracking-wide transform transition duration-200 hover:scale-105 active:scale-95 text-white`}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`inline-flex min-h-10 items-center px-0.5 text-lg font-normal italic antialiased tracking-wide transition-colors duration-200 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-4 focus-visible:ring-offset-black ${
+                      isActive
+                        ? "bg-gradient-to-r from-red-700 to-red-500 bg-clip-text text-transparent drop-shadow-[0_0_10px_rgba(220,38,38,0.35)]"
+                        : "text-white/60 hover:text-white"
+                    }`}
                   >
                     {item.label}
                   </Link>
-                  <span
-                    className={`absolute left-0 bottom-0 h-0.5 bg-red-600 rounded-full transition-all duration-300 ease-out
-                      ${isActive ? "w-full" : "w-0 group-hover:w-full"}`}
-                  />
                 </li>
               );
             })}
@@ -141,7 +145,10 @@ const Navbar = () => {
           <div className="lg:hidden flex items-center">
             <button
               onClick={toggleNavbar}
-              className="text-white p-2 rounded-md shadow-md hover:shadow-lg transition-all duration-200"
+              aria-label={mobileDrawerOpen ? "Close page navigation" : "Open page navigation"}
+              aria-expanded={mobileDrawerOpen}
+              aria-controls="mobile-page-navigation"
+              className="text-white p-2 rounded-md shadow-md hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 transition-colors duration-200"
             >
               {mobileDrawerOpen ? <X size={28} /> : <Menu size={28} />}
             </button>
@@ -154,21 +161,33 @@ const Navbar = () => {
               onClick={handleDrawerClick}
               className="fixed inset-0 z-40 bg-black/80 flex flex-col items-center justify-center lg:hidden"
             >
-              <ul className="space-y-6 text-center">
-                {navItems.map((item, index) => (
-                  <li key={index}>
-                    <Link
-                      to={item.href}
-                      onClick={() => setMobileDrawerOpen(false)}
-                      className={`inline-block text-2xl font-light italic antialiased tracking-wide transform transition duration-200 hover:scale-105 active:scale-95 text-white`}
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
+              <ul
+                id="mobile-page-navigation"
+                className="mx-6 w-full max-w-sm space-y-3 bg-black/65 py-2 text-left backdrop-blur-md"
+                aria-label="Page navigation"
+              >
+                {navItems.map((item, index) => {
+                  const isActive = currentPath === item.href;
+                  return (
+                    <li key={index}>
+                      <Link
+                        to={item.href}
+                        onClick={() => setMobileDrawerOpen(false)}
+                        aria-current={isActive ? "page" : undefined}
+                        className={`relative flex min-h-10 w-full items-center px-2 text-2xl font-normal italic antialiased transition-colors duration-200 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${
+                          isActive
+                            ? "bg-gradient-to-r from-red-700 to-red-500 bg-clip-text text-transparent drop-shadow-[0_0_10px_rgba(220,38,38,0.35)]"
+                            : "text-white/60 hover:text-white"
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  );
+                })}
 
                 {/* Mobile flags */}
-                <li className="flex space-x-2 justify-center mt-4">
+                <li className="flex space-x-2 justify-center border-t border-white/10 py-4">
                   {languagesData.map((l) => (
                     <div
                       key={l.code}
