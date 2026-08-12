@@ -88,6 +88,7 @@ const Hinnaparing = () => {
                   key={index}
                   name={field.name}
                   placeholder={field.placeholder}
+                  required
                   rows={field.rows}
                   value={formData[field.name]}
                   onChange={handleChange}
@@ -99,6 +100,7 @@ const Hinnaparing = () => {
                   type={field.type}
                   name={field.name}
                   placeholder={field.placeholder}
+                  required
                   value={formData[field.name]}
                   onChange={handleChange}
                   className="w-full p-4 bg-gray-50 text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-opacity-50 border border-gray-300 rounded-md transition-all duration-200"
